@@ -233,10 +233,6 @@ inicio = f'''<div class="wrap">
 {destaque}
 <h2 class="sec">Mais notícias da semana <a href="noticias.html">Ver todas →</a></h2>
 {mais}
-<section class="band"><div class="art">{arte("projeto-promotor-banda", PP_CORES, 700, 460, "boa prática")}</div><div class="txt"><span class="kicker">Colaboração</span>
-<h3>Projeto Promotor, uma iniciativa de qualidade da qual participei</h3>
-<p class="meta" style="font-size:1rem">Projeto desenvolvido em equipe, com governança, monitoria por causa-raiz e estatística aplicada. André Luiz Maciel foi um dos colaboradores.</p>
-<a class="btn" href="https://projetopromotor-nexus.base44.app/">Conhecer o projeto</a> <a class="btn" href="boas-praticas.html" style="background:transparent;border:1px solid var(--line);margin-left:6px">Saiba mais</a></div></section>
 <div class="quote">“Não Só de Call Center Vive a Experiência do Cliente.”<small>André Luiz Maciel, editor</small></div>
 <section class="band" style="grid-template-columns:200px 1fr;align-items:center"><div style="padding:28px"><img src="img/andre-luiz-maciel.jpg" alt="Foto de André Luiz Maciel" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid var(--line)"></div><div class="txt" style="padding-left:0"><span class="kicker">Editor</span><h3 style="font-size:1.5rem">André Luiz Maciel</h3><p class="meta" style="font-size:1rem">Coordenador de Qualidade, com foco em Customer Experience e análise de dados em Contact Center. Autor de “Qualidade não é controle. É alavanca estratégica de resultado”.</p><a class="btn" href="autor.html">Sobre o editor</a> <a class="btn" href="palestras.html" style="background:transparent;border:1px solid var(--line)">Palestras e eventos</a></div></section>
 <h2 class="sec">Artigos <a href="artigos.html">Acervo →</a></h2>
