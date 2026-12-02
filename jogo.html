@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alô, Atendimento! | Jogo de CX do QualiCX Brasil</title>
+<meta name="description" content="Jogo gratuito e bem-humorado: você é o cliente e conversa com um atendente cordial ou com um atendente preso no processo quebrado. Aprenda Qualidade, FCR, CSAT e esforço do cliente jogando.">
+<meta name="author" content="André Luiz Maciel">
+<link rel="canonical" href="https://qualicx.com.br/jogo.html">
+<meta property="og:title" content="Alô, Atendimento! — você aguentaria esse atendente?">
+<meta property="og:description" content="Escolha o cenário, fale com o atendente e veja seu placar de CSAT, FCR e esforço do cliente. Um jogo do QualiCX Brasil.">
+<meta property="og:url" content="https://qualicx.com.br/jogo.html">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Game","name":"Alô, Atendimento!","url":"https://qualicx.com.br/jogo.html","inLanguage":"pt-BR","author":{"@type":"Person","name":"André Luiz Maciel","url":"https://qualicx.com.br/autor.html"},"publisher":{"@type":"Organization","name":"QualiCX Brasil","url":"https://qualicx.com.br/"},"description":"Jogo educativo e bem-humorado sobre qualidade no atendimento ao cliente.","license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+:root{--bg:#080a0c;--bg2:#10141a;--card:#141922;--line:#232b36;--fg:#e1e7ef;--muted:#94a3b8;--accent:#3b82f6;--accent2:#22d3ee;--good:#34d399;--bad:#f87171;--warn:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--accent2)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.kicker{color:var(--accent2);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;margin-top:32px}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;margin:8px 0 10px}
+.lead{color:var(--muted);font-size:1.06rem;max-width:720px}
+h2{font-size:1.15rem;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:20px 0}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:14px;color:var(--fg);text-align:left;cursor:pointer;font:inherit;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:#3a4658;transform:translateY(-1px)}
+.opt[aria-pressed=true]{border-color:var(--accent)}
+.opt .ic{font-size:1.6rem;display:block}
+.opt b{display:block;margin-top:4px}
+.opt small{color:var(--muted);display:block;line-height:1.35;margin-top:2px}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:700 1rem Inter,system-ui,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* jogo */
+#game{display:none}
+.stage{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}
+.stage>*{min-width:0}
+.side{position:sticky;top:64px}
+.avatar{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.avatar svg{width:100%;max-width:180px;height:auto}
+.avatar .nm{font-weight:800;margin-top:4px}
+.avatar .rl{color:var(--muted);font-size:.85rem}
+.meters{margin-top:12px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px;font-size:.88rem}
+.m{margin:6px 0 10px}
+.m .lb{display:flex;justify-content:space-between;color:var(--muted)}
+.m .lb b{color:var(--fg)}
+.bar{height:8px;background:#1d2430;border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:100%;background:var(--good);transition:width .4s,background .4s}
+.chat{background:var(--bg2);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;height:min(70vh,620px)}
+.ctx{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 13px;border-radius:14px;line-height:1.45;white-space:pre-wrap}
+.msg.at{background:#1b2331;align-self:flex-start;border-top-left-radius:4px}
+.msg.cl{background:var(--accent);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+.msg.sys{align-self:center;background:transparent;color:var(--muted);font-size:.85rem;font-style:italic}
+.tip{align-self:flex-start;max-width:88%;font-size:.84rem;border-radius:12px;padding:8px 12px;border:1px dashed}
+.tip.bad{border-color:#7f3b3b;background:#1c1214;color:#fecaca}
+.tip.good{border-color:#246b52;background:#0f1d18;color:#bbf7d0}
+.tip b{display:block}
+.typing{align-self:flex-start;color:var(--muted);font-size:.9rem}
+.sug{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px 0}
+.sug button{background:#1b2331;border:1px solid var(--line);color:var(--fg);border-radius:99px;padding:6px 11px;font:500 .85rem Inter,system-ui,sans-serif;cursor:pointer}
+.inp{display:flex;gap:8px;padding:10px 14px 14px}
+.inp input{flex:1;background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:12px;padding:11px 13px;font-size:1rem;min-width:0}
+.inp input:focus{outline:2px solid var(--accent)}
+.mic{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:12px;width:46px;font-size:1.2rem;cursor:pointer}
+.mic.on{background:var(--bad);border-color:var(--bad)}
+/* placar */
+#end{display:none}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+.s{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.s small{display:block;color:var(--muted);font-size:.8rem}
+.s b{font-size:1.4rem}
+.verdict{font-size:1.35rem;font-weight:800;margin:0}
+ul.les{padding-left:20px;margin:8px 0}
+ul.les li{margin:6px 0}
+.note{color:var(--muted);font-size:.85rem}
+blockquote{margin:18px 0;padding:14px 18px;border-left:4px solid var(--accent);background:var(--bg2);border-radius:0 12px 12px 0}
+footer{padding:32px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:36px}
+@media (max-width:760px){
+  .stage{grid-template-columns:1fr}
+  .side{position:static;display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}
+  .sug{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .sug button{white-space:nowrap}
+  .msg{max-width:92%}
+  .avatar{padding:8px}
+  .avatar .rl{display:none}
+  .meters{margin-top:0}
+  .chat{height:62vh}
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<p class="kicker">Jogo · QualiCX Brasil</p>
+<h1>Alô, Atendimento! 📞</h1>
+<p class="lead">Você é o cliente. Escolha onde quer ser atendido e com qual atendente vai dar de cara: o cordial, que resolve, ou o que ficou preso no processo quebrado. Digite (ou fale) do seu jeito e veja, no fim, o seu placar de satisfação, resolução e esforço.</p>
+
+<section id="setup">
+  <div class="card">
+    <h2>1. Onde você vai ser atendido?</h2>
+    <div class="choices" id="scens"></div>
+  </div>
+  <div class="card">
+    <h2>2. Quem vai te atender?</h2>
+    <div class="choices" id="modes"></div>
+    <p class="note" style="margin:12px 0 0">Empresas, nomes e situações são fictícios. O vilão aqui não é o atendente: é o processo que o deixa sem poder resolver.</p>
+  </div>
+  <div class="row"><button class="btn" id="start" disabled>Começar atendimento</button><span class="note" id="hint">Escolha o cenário e o atendente.</span></div>
+</section>
+
+<section id="game">
+  <div class="stage">
+    <aside class="side">
+      <div class="avatar"><div id="face"></div><div class="nm" id="atName"></div><div class="rl" id="atRole"></div></div>
+      <div class="meters">
+        <div class="m"><div class="lb">Paciência do cliente <b id="vPac">100</b></div><div class="bar"><i id="bPac"></i></div></div>
+        <div class="m"><div class="lb">Satisfação (CSAT) <b id="vCsat">3,0</b></div><div class="bar"><i id="bCsat"></i></div></div>
+        <div class="m"><div class="lb">Esforço do cliente <b id="vCes">baixo</b></div><div class="bar"><i id="bCes"></i></div></div>
+        <div class="m"><div class="lb">Resolvido? <b id="vRes">ainda não</b></div></div>
+      </div>
+    </aside>
+    <div class="chat">
+      <div class="ctx" id="ctx"></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="sug" id="sug"></div>
+      <form class="inp" id="form" autocomplete="off">
+        <button type="button" class="mic" id="mic" title="Falar (microfone)" aria-label="Falar pelo microfone">🎤</button>
+        <input id="txt" placeholder="Escreva como você falaria com o atendente…" aria-label="Sua mensagem" maxlength="240">
+        <button class="btn" id="send">Enviar</button>
+      </form>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" id="quit">Encerrar e ver placar</button><button class="btn ghost" id="restart">Trocar cenário</button></div>
+</section>
+
+<section id="end">
+  <div class="card">
+    <p class="kicker" style="margin-top:0">Placar do atendimento</p>
+    <p class="verdict" id="verdict"></p>
+    <p class="lead" id="vsub" style="margin:6px 0 0"></p>
+    <div class="score" id="score"></div>
+    <h2>O que esse atendimento ensina</h2>
+    <ul class="les" id="les"></ul>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="other">Jogar com o outro atendente</button>
+      <button class="btn ghost" id="again">Escolher outro cenário</button>
+      <a class="btn ghost" id="share" target="_blank" rel="noopener" style="text-decoration:none">Compartilhar no LinkedIn</a>
+    </div>
+  </div>
+  <blockquote>“Não Só de Call Center Vive a Experiência do Cliente.” — André Luiz Maciel<br><span class="note">Quando o atendente não tem autonomia, sistema ou informação, quem paga é o cliente. A Qualidade existe para achar a causa e levá-la a quem pode corrigi-la.</span></blockquote>
+  <div class="card">
+    <h2>Quer ir além do jogo?</h2>
+    <p style="margin:0">Leia o estudo <a href="artigos/estudo-consumidor-gov-3t-2026.html">“Responder não é resolver”</a>, use as <a href="ferramentas.html">calculadoras de Qualidade</a> ou veja como medir <a href="indicadores.html">FCR, CSAT e esforço do cliente</a>. E assine a newsletter <a href="https://www.linkedin.com/in/andr%C3%A9-luiz-maciel-622a52119/" target="_blank" rel="noopener">“Qualidade não é controle”</a> no LinkedIn.</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">QualiCX Brasil · Jogo criado por André Luiz Maciel · CC BY 4.0 · Personagens e empresas fictícios · <a href="./">Voltar ao site</a></div></footer>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+
+/* ---------- cenários ---------- */
+const SCEN={
+ call:{ic:'📞',t:'Call center',d:'NetLenta Telecom: a internet caiu e a fatura veio mais cara.',co:'NetLenta Telecom',daco:'da NetLenta Telecom',role:'Central de relacionamento',acc:'headset',
+   ctx:'Você liga para a NetLenta Telecom. Sua internet caiu há 3 dias e a fatura veio R$ 39,90 mais cara.',
+   kw:['internet','caiu','sem sinal','conexao','wifi','modem','fatura','conta','cobranca','cobrado','mais cara','valor','servico'],
+   sug:['Bom dia, minha internet caiu','Por que minha fatura veio mais cara?','Quero cancelar','Quero falar com o supervisor','Já liguei três vezes!'],
+   ok:'Entendi: internet fora há 3 dias e uma cobrança de R$ 39,90 que o senhor não contratou. Já vi aqui: foi um pacote ativado por engano. Estou cancelando esse pacote, gerando o estorno na próxima fatura e abrindo uma visita técnica para amanhã, das 8h às 12h. Também lancei um desconto pelos dias sem serviço. Fica tudo no protocolo que vou te mandar por SMS.',
+   bad:['Senhor, consta aqui que a sua internet está funcionando normalmente. O senhor já tentou desligar o modem e ligar de novo? E o senhor tem certeza de que pagou a conta?','Esse valor é o pacote “Turbo Plus Premium Max”, que o senhor aceitou ao respirar perto da loja em 2019. Não consigo retirar, só o setor de faturamento, que atende das 9h às 9h05.','O sistema está um pouco lento hoje, senhor… (barulho de teclado)… caiu. Vou ter que começar o cadastro de novo. Qual é o seu CPF mesmo?'],
+   prazo:'7 a 10 dias úteis', area:'setor técnico'},
+ loja:{ic:'🏬',t:'Balcão de loja',d:'Lojas Tudo Tem: o liquidificador novo veio com defeito.',co:'Lojas Tudo Tem',daco:'das Lojas Tudo Tem',role:'Balcão de trocas',acc:'badge',
+   ctx:'Você chega ao balcão de trocas das Lojas Tudo Tem com a nota fiscal e um liquidificador que não liga, comprado há 5 dias.',
+   kw:['troca','trocar','defeito','quebrado','nao liga','liquidificador','produto','nota','garantia','comprei'],
+   sug:['Boa tarde, quero trocar este produto','Ele veio com defeito','Quero meu dinheiro de volta','Chama o gerente, por favor','Já vim aqui ontem!'],
+   ok:'Que chato, ainda mais com 5 dias de uso. Como está dentro dos 7 dias e com nota, a troca é na hora: já separei um novo, vamos testar juntos aqui no balcão antes de embalar. Se preferir, faço o reembolso no mesmo meio de pagamento.',
+   bad:['Troca? Hmm… o senhor abriu a caixa? Porque se abriu, aí complica. E se não abriu, como sabe que está com defeito?','Aqui no balcão a gente não troca, só registra. Quem troca é a assistência técnica autorizada, que fica em outro estado. O senhor manda pelo correio e em uns 30 a 90 dias eles avaliam.','O sistema de trocas só abre depois das 14h, e já são 14h03, então ele já fechou. Volta amanhã com a nota, o RG, comprovante de residência e a caixa original sem amassado.'],
+   prazo:'30 a 90 dias', area:'assistência técnica'},
+ hotel:{ic:'🏨',t:'Recepção de hotel',d:'Hotel Bom Sono: a reserva sumiu e são 23h.',co:'Hotel Bom Sono',daco:'do Hotel Bom Sono',role:'Recepção',acc:'badge',
+   ctx:'São 23h. Você chega ao Hotel Bom Sono, cansado de viagem, com a reserva paga no celular. Na recepção, dizem que não há reserva no seu nome.',
+   kw:['reserva','quarto','check','hospedagem','paguei','confirmacao','cama','ar condicionado','chave','noite'],
+   sug:['Boa noite, tenho uma reserva','Está aqui a confirmação no celular','Quero meu dinheiro de volta','Quero falar com o gerente','Estou muito cansado'],
+   ok:'Peço desculpas pela espera. Encontrei: sua reserva entrou pelo site de viagens com o sobrenome invertido, por isso não aparecia. Já corrigi. Como o quarto reservado foi ocupado por engano, coloquei o senhor numa categoria superior sem custo, e o café da manhã é cortesia. A chave está aqui.',
+   bad:['Não consta nada aqui no sistema, senhor. Se não consta no sistema, a reserva não existe. É como se o senhor nem tivesse nascido, entende?','Essa confirmação no celular pode ser montagem, né? Hoje em dia tem muito print falso. Eu só posso aceitar a confirmação impressa, em papel A4, carimbada.','Temos um quarto disponível: o 404, ao lado da casa de máquinas do elevador. O ar-condicionado não funciona, mas a janela abre… às vezes.'],
+   prazo:'30 dias', area:'central de reservas'},
+ chat:{ic:'💬',t:'Chat da loja virtual',d:'CompraJá: o pedido atrasou e ninguém explica.',co:'CompraJá',daco:'da CompraJá',role:'Atendimento digital',acc:'headset',
+   ctx:'Você abre o chat da CompraJá. Seu pedido deveria ter chegado há 6 dias e o rastreio está parado em “em trânsito”.',
+   kw:['pedido','entrega','atrasado','atraso','nao chegou','rastreio','rastreamento','transportadora','encomenda','compra'],
+   sug:['Oi, meu pedido não chegou','O rastreio está parado há dias','Quero cancelar e ter reembolso','Quero falar com um humano','Já expliquei isso no robô!'],
+   ok:'Já vi aqui o seu pedido e o histórico do que você falou com o assistente virtual, não precisa repetir. A transportadora extraviou o pacote. Já despachei um novo por entrega expressa, com previsão para depois de amanhã, e o frete volta para você. Se preferir, faço o reembolso integral agora mesmo.',
+   bad:['Olá! 😊 Sou a Atendente Digital. Para continuar, digite 1 para “Pedido”, 2 para “Pedido” ou 3 para voltar ao início.','Seu pedido está em trânsito! 🚚 Isso significa que ele está em algum lugar do Brasil, se movimentando com muita energia.','Para sua segurança, por favor envie: foto do RG, foto segurando o RG, foto do pacote que não chegou e uma selfie demonstrando tristeza.'],
+   prazo:'até 15 dias úteis', area:'transportadora'}
+};
+
+/* ---------- atendentes ---------- */
+const MODES={
+ good:{ic:'😊',t:'Atendente cordial',d:'Escuta, assume o problema e resolve no primeiro contato.'},
+ bad:{ic:'🙃',t:'Atendente do processo quebrado',d:'Sem autonomia, sem sistema e cheio de jargão. Muito sarcasmo.'}
+};
+const NAMES={good:['Ana','Rafael','Júlia','Bruno'],bad:['Kléber','Sheila','Wanderson','Rosângela']};
+
+/* ---------- intenções ---------- */
+const INT=[
+ {k:'ameaca',w:['procon','reclame aqui','justica','processar','processo','advogado','juizado','rede social','redes sociais','anatel','consumidor gov','consumidor.gov']},
+ {k:'gerente',w:['gerente','supervisor','supervisora','responsavel','chefe','superior','coordenador','ouvidoria']},
+ {k:'humano',w:['robo','humano','pessoa de verdade','gente de verdade','atendente de verdade','bot','maquina']},
+ {k:'repetir',w:['ja falei','de novo','repetir','terceira vez','segunda vez','ja liguei','ja vim','ja expliquei','outra vez','toda vez','ja mandei']},
+ {k:'cancelar',w:['cancelar','cancelamento','encerrar','desistir','nao quero mais']},
+ {k:'reembolso',w:['reembolso','estorno','dinheiro de volta','devolver','devolucao','meu dinheiro','ressarcimento']},
+ {k:'protocolo',w:['protocolo','numero do atendimento','numero de atendimento']},
+ {k:'prazo',w:['prazo','quando','quanto tempo','que horas','demora','previsao','vai chegar']},
+ {k:'raiva',w:['absurdo','palhacada','ridiculo','pessimo','horrivel','raiva','irritado','nervoso','cansado','vergonha','descaso','inacreditavel','brincadeira']},
+ {k:'agradece',w:['obrigado','obrigada','valeu','agradeco','tchau','ate mais','era isso','so isso','resolvido']},
+ {k:'saudacao',w:['oi','ola','bom dia','boa tarde','boa noite','alo','e ai','opa']}
+];
+
+/* respostas: [texto, lição, efeitos] — efeitos: p=paciência, c=csat, e=esforço */
+const R={
+ good:{
+  saudacao:[['{saud}! Pode me contar o que aconteceu? Já estou com o seu cadastro aberto aqui.','Abrir o atendimento com o cadastro em mãos poupa o cliente de repetir dados.',{p:+3,c:+.2}]],
+  problema:[['{ok}','Resolver no primeiro contato (FCR) é o que mais pesa na satisfação. Quem atende precisa de autonomia e de informação para isso.',{p:+20,c:+1.4,res:1}]],
+  cancelar:[['Posso fazer o cancelamento agora, sem transferir. Antes, só para não perder nada: se o problema for resolvido hoje, você ainda quer cancelar? Se quiser, cancelo na hora e confirmo por escrito.','Cancelar deve ser tão fácil quanto contratar (o Decreto do SAC exige isso). Oferecer a solução não é dificultar.',{p:+8,c:+.6,res:1}]],
+  reembolso:[['Pode deixar: o reembolso sai no mesmo meio de pagamento. Já registrei e você recebe a confirmação por escrito agora.','Prometer só o que o processo consegue cumprir, com prazo e comprovante.',{p:+10,c:+.8,res:1}]],
+  gerente:[['Claro, posso chamar. Mas eu tenho autonomia para resolver isso agora, se você me permitir tentar primeiro. Se não ficar bom, chamo na hora.','Dar autonomia à linha de frente reduz escalonamento e tempo de resolução.',{p:+4,c:+.3}]],
+  humano:[['Sou eu mesmo, de carne, osso e café. 😄 E já li o que você conversou antes, não precisa repetir nada.','Passar o histórico do robô para o humano evita a frustração de repetir (82% dos brasileiros se frustram com isso, segundo a Zendesk CX Trends 2026).',{p:+8,c:+.4}]],
+  repetir:[['Tem razão, você não deveria ter que explicar de novo. Peço desculpas. Já está tudo anotado aqui e eu vou até o fim com você.','Recontato é sintoma de causa não resolvida. Medir recontato em 7 dias mostra onde o processo falha.',{p:+8,c:+.4}]],
+  protocolo:[['O protocolo é {proto}. Já mandei por SMS e e-mail, junto com o resumo do que combinamos.','Protocolo com resumo do combinado reduz recontato e dá segurança ao cliente.',{p:+3,c:+.2}]],
+  prazo:[['Te dou um prazo real: hoje mesmo você recebe a confirmação, e eu acompanho até concluir. Se algo mudar, eu te aviso antes de você precisar perguntar.','Expectativa clara e aviso proativo diminuem contatos repetidos.',{p:+5,c:+.3}]],
+  raiva:[['Você tem toda razão de estar chateado. Isso não deveria ter acontecido. Me dá dois minutos que eu resolvo agora.','Validar a emoção antes da solução baixa a tensão, sem prometer o impossível.',{p:+10,c:+.4}]],
+  ameaca:[['Você tem todo o direito de registrar a reclamação onde quiser. Mas eu prefiro resolver antes disso, aqui e agora.','Reclamação pública quase sempre nasce de um canal próprio que falhou antes.',{p:+6,c:+.3}]],
+  agradece:[['Eu que agradeço pela paciência. Qualquer coisa, é só responder a mensagem do protocolo que cai direto comigo. Tenha um ótimo dia!','Fechar confirmando o que foi feito e o canal de retorno.',{p:+5,c:+.2,end:1}]],
+  fallback:[['Deixa eu ver se entendi direito: você pode me explicar com outras palavras o que aconteceu? Quero resolver de vez.','Escuta ativa: confirmar o entendimento antes de agir.',{p:0,c:0}],['Não quero te responder errado. Me conta em uma frase o que você precisa hoje?','Perguntar de forma simples é melhor do que supor.',{p:0,c:0}]]
+ },
+ bad:{
+  saudacao:[['Pois não, senhor. Antes de o senhor falar qualquer coisa, informe por gentileza seu CPF, CEP, nome da mãe, cor favorita e o código de 47 dígitos da última fatura.','Pedir dados demais antes de ouvir o problema aumenta o esforço do cliente (CES).',{p:-8,c:-.3,e:1}],['Pois não. (silêncio de 8 segundos) Alô? Alô? O senhor está me ouvindo? Porque eu não estou ouvindo o senhor.','Silêncio e “alô?” no início derrubam a confiança logo no primeiro segundo.',{p:-6,c:-.2}]],
+  problema:'SCEN',
+  cancelar:[['Para cancelar, o senhor precisa falar com o setor de retenção. Vou estar transferindo… 🎵 (musiquinha) 🎵 … (a ligação caiu)','Transferir sem resolver e derrubar a chamada: recontato garantido. Cancelar deve ser tão fácil quanto contratar.',{p:-18,c:-.6,e:2}],['Cancelar? Mas o senhor tem certeza? Tem certeza mesmo? Olha, temos uma oferta imperdível: o mesmo plano, pelo mesmo preço, com o mesmo problema.','Retenção que insiste e ignora o pedido vira motivo de reclamação.',{p:-14,c:-.5,e:1}]],
+  reembolso:[['O reembolso é feito em até {prazo}, em créditos para usar na próxima compra, que vencem em {prazo}. É a política da empresa.','“É a política da empresa” não explica nada. Regras que o cliente não entende viram reclamação.',{p:-14,c:-.5,e:1}],['Reembolso não é comigo, é com o financeiro. O financeiro não atende cliente. Mas o senhor pode mandar uma carta.','Ninguém é dono do problema: a causa existe, mas está fora da central e ninguém leva até lá.',{p:-15,c:-.5,e:2}]],
+  gerente:[['Minha supervisora está em reunião. Ela está em reunião desde 2021. Mas posso anotar o recado no post-it.','Escalonamento que não chega a lugar nenhum: o cliente fica sem dono.',{p:-14,c:-.5,e:1}],['Vou chamar o supervisor. (som de cadeira) … O supervisor disse que eu é que tenho que resolver. Mas eu não tenho acesso. Então ninguém resolve.','O atendente sem autonomia vira o para-raios de um processo que não é dele.',{p:-15,c:-.5,e:1}]],
+  humano:[['Eu SOU humano, senhor. Só fui treinado com um roteiro de 300 páginas e não posso sair dele. Script, linha 47: “Compreendo sua frustração”.','Roteiro rígido faz um humano soar como robô. Qualidade não é decorar script.',{p:-10,c:-.4}],['Entendi! Vou te transferir para um humano. 🤖 … Olá! Sou o assistente virtual. Digite 1 para falar com um humano.','Robô que devolve para o robô: a contenção melhora no painel e a experiência piora.',{p:-15,c:-.6,e:2}]],
+  repetir:[['Não consta aqui nenhum contato anterior do senhor. O senhor pode estar repetindo desde o começo, por gentileza?','Sem histórico, o cliente repete tudo. Cada repetição é esforço e recontato.',{p:-16,c:-.6,e:2}],['Se o senhor já ligou três vezes e não resolveu, estatisticamente a quarta também não vai resolver. Mas vamos tentar!','Recontato alto é sinal de causa raiz não tratada, não de cliente chato.',{p:-14,c:-.5,e:1}]],
+  protocolo:[['Anota aí: 2026-0000000000000000000000000000000-B. Esse protocolo é só para consultar o protocolo. Para abrir a solicitação, é outro protocolo.','Protocolo sem solução é só um número. Resposta não é resolução.',{p:-10,c:-.4,e:1}],['O protocolo sai por e-mail em até 72 horas. Se não chegar, o senhor liga de novo e pede o protocolo do protocolo.','Informação que não chega gera recontato.',{p:-10,c:-.4,e:1}]],
+  prazo:[['O prazo é de {prazo}. Úteis. Do calendário marciano. Mas pode ser antes. Ou depois.','Prazo vago ou irreal é promessa quebrada já no nascimento.',{p:-12,c:-.4,e:1}],['Quem informa prazo é o {area}. O {area} não fala com cliente. Mas o senhor pode ligar aqui de novo para perguntar.','Quando a resposta depende de outra área, a Qualidade precisa levar a causa até ela.',{p:-12,c:-.4,e:1}]],
+  raiva:[['Senhor, compreendo sua frustração. (script, linha 47) Compreendo sua frustração. (script, linha 48) Compreendo sua frustração.','Empatia de roteiro, sem ação, irrita mais do que acalma.',{p:-15,c:-.5}],['O senhor está alterado. Se continuar assim, vou ter que encerrar o atendimento. A gente preza pelo respeito. Inclusive, a ligação está sendo gravada para fins de… sei lá, de treinamento?','Ameaçar encerrar um cliente que está com razão transforma problema em crise.',{p:-18,c:-.6}]],
+  ameaca:[['Pode ir no {canal}, senhor. A gente responde lá rapidinho. Lá a gente até resolve, porque fica público.','Quando a empresa só resolve no canal público, ela ensina o cliente a reclamar em público. O canal próprio falhou antes.',{p:-12,c:-.4,e:1}]],
+  agradece:[['Em nome {daco}, agradecemos o seu contato. Em instantes você vai receber uma pesquisa de satisfação. Se der nota baixa, eu perco minha meta, tá? 😉','Pedir nota alta contamina a pesquisa: o CSAT deixa de medir a experiência.',{p:-5,c:-.3,end:1}]],
+  fallback:[['Não entendi, senhor. Pode repetir mais devagar? E mais alto. E de outro jeito.','Fazer o cliente repetir aumenta o esforço.',{p:-8,c:-.3,e:1}],['Isso aí não aparece na minha tela. Se não aparece na minha tela, não existe.','O sistema limita o atendente; o cliente paga o preço.',{p:-9,c:-.3}],['Um momento… (o sistema travou) … (o sistema voltou) … o senhor ainda está aí? Qual era mesmo o problema?','Sistema lento vira tempo de espera e repetição para o cliente.',{p:-10,c:-.3,e:1}]]
+ }
+};
+const SCEN_BAD_LESSON='Negar o problema, culpar o cliente ou depender de uma área que não atende: a causa está no processo, não na pessoa do atendimento.';
+
+/* ---------- estado ---------- */
+let S=null, selScen=null, selMode=null, rec=null, listening=false;
+
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 .]/g,' ').replace(/\s+/g,' ').trim();}
+function has(t,w){return (' '+t+' ').includes(' '+w+' ')||(w.includes(' ')&&t.includes(w));}
+function detect(text){
+  const t=norm(text); const sc=SCEN[S.scen];
+  for(const it of INT){ if(it.k==='saudacao') continue; if(it.w.some(w=>has(t,w))) return it.k; }
+  if(sc.kw.some(w=>has(t,w))) return 'problema';
+  if(INT.find(i=>i.k==='saudacao').w.some(w=>has(t,w))) return 'saudacao';
+  return 'fallback';
+}
+function saud(){const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';}
+function fill(s){const sc=SCEN[S.scen];return s.replace(/\{saud\}/g,saud()).replace(/\{nome\}/g,S.nome).replace(/\{daco\}/g,sc.daco).replace(/\{co\}/g,sc.co).replace(/\{prazo\}/g,sc.prazo).replace(/\{area\}/g,sc.area).replace(/\{ok\}/g,sc.ok).replace(/\{proto\}/g,S.proto).replace(/\{canal\}/g,S.scen==='call'?'Reclame Aqui, na Anatel, no Procon':'Reclame Aqui, no Procon');}
+function pick(k){
+  const bank=R[S.mode][k];
+  if(bank==='SCEN'){const arr=SCEN[S.scen].bad;const i=(S.used[k]||0)%arr.length;S.used[k]=(S.used[k]||0)+1;return [arr[i],SCEN_BAD_LESSON,{p:-15,c:-.6,e:1}];}
+  const i=(S.used[k]||0)%bank.length; S.used[k]=(S.used[k]||0)+1; return bank[i];
+}
+
+/* ---------- UI setup ---------- */
+function buildChoices(){
+  const sc=$('scens'); sc.innerHTML='';
+  for(const [k,v] of Object.entries(SCEN)){const b=document.createElement('button');b.className='opt';b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML='<span class="ic">'+v.ic+'</span><b>'+v.t+'</b><small>'+v.d+'</small>';b.onclick=()=>{selScen=k;[...sc.children].forEach(c=>c.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');ready();};sc.appendChild(b);}
+  const md=$('modes'); md.innerHTML='';
+  for(const [k,v] of Object.entries(MODES)){const b=document.createElement('button');b.className='opt';b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML='<span class="ic">'+v.ic+'</span><b>'+v.t+'</b><small>'+v.d+'</small>';b.onclick=()=>{selMode=k;[...md.children].forEach(c=>c.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');ready();};md.appendChild(b);}
+}
+function ready(){const ok=selScen&&selMode;$('start').disabled=!ok;$('hint').textContent=ok?'Tudo pronto. Boa sorte!':'Escolha o cenário e o atendente.';}
+
+function face(mode,acc,mood){
+  const skin='#f1c7a3', hair=mode==='good'?'#3b2a20':'#1f2937';
+  const eyes=mode==='good'
+    ?'<circle cx="78" cy="92" r="6" fill="#1f2937"/><circle cx="122" cy="92" r="6" fill="#1f2937"/>'
+    :'<ellipse cx="78" cy="94" rx="8" ry="4" fill="#1f2937"/><ellipse cx="122" cy="94" rx="8" ry="4" fill="#1f2937"/><path d="M66 84 L90 88 M110 88 L134 84" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>';
+  let mouth;
+  if(mode==='good') mouth=mood<0?'<path d="M80 128 Q100 120 120 128" stroke="#7c2d12" stroke-width="5" fill="none" stroke-linecap="round"/>':'<path d="M76 122 Q100 146 124 122" stroke="#7c2d12" stroke-width="5" fill="#fff" stroke-linecap="round"/>';
+  else mouth='<path d="M82 128 Q108 134 122 120" stroke="#7c2d12" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  const accs=acc==='headset'
+    ?'<path d="M48 96 Q48 40 100 40 Q152 40 152 96" stroke="#334155" stroke-width="7" fill="none"/><rect x="38" y="88" width="16" height="28" rx="6" fill="#3b82f6"/><rect x="146" y="88" width="16" height="28" rx="6" fill="#3b82f6"/><path d="M46 114 Q50 140 82 140" stroke="#334155" stroke-width="4" fill="none"/><circle cx="84" cy="140" r="5" fill="#22d3ee"/>'
+    :'<rect x="120" y="186" width="44" height="22" rx="4" fill="#e2e8f0"/><rect x="126" y="192" width="32" height="4" fill="#3b82f6"/><rect x="126" y="199" width="22" height="3" fill="#94a3b8"/>';
+  const sweat=(mode==='bad'&&mood<0)?'<path d="M150 70 Q156 82 150 88 Q144 82 150 70" fill="#7dd3fc"/>':'';
+  return '<svg viewBox="0 0 200 220" role="img" aria-label="Atendente"><rect x="40" y="170" width="120" height="60" rx="30" fill="'+(mode==='good'?'#2563eb':'#64748b')+'"/><circle cx="100" cy="100" r="56" fill="'+skin+'"/><path d="M44 92 Q46 40 100 38 Q154 40 156 92 Q140 60 100 62 Q60 60 44 92Z" fill="'+hair+'"/>'+eyes+mouth+accs+sweat+'</svg>';
+}
+
+/* ---------- jogo ---------- */
+function start(){
+  const sc=SCEN[selScen];
+  const nm=NAMES[selMode][Math.floor(Math.random()*4)];
+  S={scen:selScen,mode:selMode,nome:nm,pac:100,csat:3,ces:0,res:false,turns:0,used:{},lessons:[],over:false,proto:String(Date.now()).slice(-8)};
+  $('setup').style.display='none'; $('end').style.display='none'; $('game').style.display='block';
+  $('face').innerHTML=face(selMode,sc.acc,0);
+  $('atName').textContent=nm+(selMode==='good'?' 😊':' 🙃');
+  $('atRole').textContent=sc.role+' · '+sc.co;
+  $('ctx').textContent='📍 '+sc.ctx;
+  $('log').innerHTML='';
+  $('sug').innerHTML='';
+  sc.sug.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>send(s);$('sug').appendChild(b);});
+  meters();
+  sys('Atendimento iniciado. Escreva como você falaria de verdade.');
+  const open = selMode==='good' ? '{saud}! Aqui é {nome}, {daco}. Como posso te ajudar?' : '{co}, {nome}, bom dia. (são '+new Date().getHours()+'h) Em que posso estar ajudando?';
+  bot(fill(open),null,0);
+  setTimeout(()=>$('txt').focus(),300);
+  window.scrollTo({top:$('game').offsetTop-70,behavior:'smooth'});
+}
+function sys(t){const d=document.createElement('div');d.className='msg sys';d.textContent=t;$('log').appendChild(d);scroll();}
+function scroll(){const l=$('log');l.scrollTop=l.scrollHeight;}
+function bot(text,lesson,delay){
+  const l=$('log');const ty=document.createElement('div');ty.className='typing';ty.textContent=S.nome+' está digitando…';
+  setTimeout(()=>{l.appendChild(ty);scroll();},delay?150:0);
+  return new Promise(res=>setTimeout(()=>{ty.remove();const d=document.createElement('div');d.className='msg at';d.textContent=text;l.appendChild(d);
+    if(lesson){const tp=document.createElement('div');tp.className='tip '+(S.mode==='good'?'good':'bad');tp.innerHTML='<b>'+(S.mode==='good'?'✅ Boa prática':'🔍 O que deu errado')+'</b>';tp.appendChild(document.createTextNode(lesson));l.appendChild(tp);}
+    scroll();res();},delay===0?50:Math.min(1600,600+text.length*6)));
+}
+function meters(){
+  const p=Math.max(0,Math.min(100,S.pac)); $('vPac').textContent=Math.round(p); const bp=$('bPac'); bp.style.width=p+'%'; bp.style.background=p>60?'var(--good)':p>30?'var(--warn)':'var(--bad)';
+  const c=Math.max(1,Math.min(5,S.csat)); $('vCsat').textContent=c.toFixed(1).replace('.',','); const bc=$('bCsat'); bc.style.width=((c-1)/4*100)+'%'; bc.style.background=c>=4?'var(--good)':c>=2.5?'var(--warn)':'var(--bad)';
+  const e=S.ces; $('vCes').textContent=e<=1?'baixo':e<=4?'médio':'alto'; const be=$('bCes'); be.style.width=Math.min(100,e*12+8)+'%'; be.style.background=e<=1?'var(--good)':e<=4?'var(--warn)':'var(--bad)';
+  $('vRes').textContent=S.res?'sim, no 1º contato ✅':'ainda não'; $('vRes').style.color=S.res?'var(--good)':'';
+}
+let busy=false;
+async function send(text){
+  if(!S||S.over||busy) return; text=(text||'').trim(); if(!text) return;
+  busy=true; $('send').disabled=true;
+  const d=document.createElement('div');d.className='msg cl';d.textContent=text;$('log').appendChild(d);scroll();$('txt').value='';
+  S.turns++;
+  let k=detect(text);
+  if(S.mode==='good'&&S.res&&k==='problema') k='agradece';
+  const [t,les,ef]=pick(k);
+  S.pac=Math.min(100,S.pac+(ef.p||0)); S.csat+=(ef.c||0); S.ces+=(ef.e||0); if(S.mode==='bad') S.ces+=0.5;
+  if(ef.res) S.res=true;
+  if(les && !S.lessons.includes(les)) S.lessons.push(les);
+  $('face').innerHTML=face(S.mode,SCEN[S.scen].acc,(S.mode==='bad'&&S.pac<50)?-1:0);
+  await bot(fill(t),les);
+  meters();
+  busy=false; $('send').disabled=false;
+  if(ef.end){ S.over=true; return setTimeout(finish,1400); }
+  if(S.pac<=0){ S.over=true; sys(S.scen==='loja'||S.scen==='hotel'?'O cliente pegou as coisas e foi embora, já digitando a reclamação no celular.':'O cliente desligou e foi direto para o Reclame Aqui.'); return setTimeout(finish,1600); }
+  if(S.mode==='good'&&S.res&&S.turns>=2&&!S.hintShown){S.hintShown=true;sys('Dica: quando estiver satisfeito, agradeça para encerrar.');}
+  if(S.turns>=10){ S.over=true; sys('O atendimento já passou de 10 trocas de mensagem. Hora de ver o placar.'); setTimeout(finish,1400); }
+}
+function finish(){
+  if(!S) return; S.over=true;
+  $('game').style.display='none'; $('end').style.display='block';
+  const c=Math.max(1,Math.min(5,S.csat)), p=Math.max(0,Math.round(S.pac));
+  let v,sub;
+  if(S.res&&c>=4){v='🏆 Cliente encantado (e fiel)';sub='Resolvido no primeiro contato, sem transferência e sem repetição. É isso que segura cliente.';}
+  else if(S.res){v='👍 Resolvido, mas deu trabalho';sub='O problema foi resolvido, mas o caminho podia ter sido mais curto.';}
+  else if(p<=0){v='📣 Cliente foi parar no Reclame Aqui';sub='A paciência acabou antes da solução. Mais um caso que vai aparecer no indicador público, e não no seu.';}
+  else {v='😐 Atendido, mas não resolvido';sub='Teve resposta, mas não teve solução. Responder não é resolver.';}
+  $('verdict').textContent=v; $('vsub').textContent=sub;
+  const ces=S.ces<=1?'Baixo':S.ces<=4?'Médio':'Alto';
+  $('score').innerHTML=[['CSAT estimado',c.toFixed(1).replace('.',',')+' / 5'],['Resolvido no 1º contato (FCR)',S.res?'Sim':'Não'],['Esforço do cliente',ces],['Paciência restante',p+'%'],['Mensagens trocadas',S.turns]].map(x=>'<div class="s"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('');
+  $('les').innerHTML=(S.lessons.length?S.lessons:['Converse mais com o atendente para ver as lições.']).map(l=>'<li>'+l.replace(/</g,'&lt;')+'</li>').join('');
+  $('other').textContent=S.mode==='good'?'Agora jogue com o atendente do processo quebrado 🙃':'Agora veja como o atendente cordial resolveria 😊';
+  const txt=encodeURIComponent('Joguei o “Alô, Atendimento!” do QualiCX Brasil: '+v+'. CSAT '+c.toFixed(1).replace('.',',')+'/5. Você aguentaria esse atendente?');
+  $('share').href='https://www.linkedin.com/feed/?shareActive=true&text='+txt+'%20https%3A%2F%2Fqualicx.com.br%2Fjogo.html';
+  window.scrollTo({top:$('end').offsetTop-70,behavior:'smooth'});
+}
+
+/* ---------- voz ---------- */
+function micMsg(t){ if(S) sys('🎤 '+t); else alert(t); }
+function setupMic(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const ERR={
+    'not-allowed':'O microfone foi bloqueado. Clique no cadeado ao lado do endereço do site, permita o microfone e tente de novo.',
+    'service-not-allowed':'Este navegador não liberou o reconhecimento de voz aqui. Abra o jogo pelo site no Google Chrome ou no Edge.',
+    'audio-capture':'Não encontrei um microfone neste aparelho.',
+    'network':'O reconhecimento de voz precisa de internet e falhou agora. Tente de novo ou digite.',
+    'no-speech':'Não ouvi nada. Toque no 🎤 e fale logo em seguida.',
+    'aborted':''
+  };
+  if(!SR){
+    $('mic').title='Voz disponível no Chrome e no Edge';
+    $('mic').onclick=()=>micMsg('A fala funciona no Google Chrome e no Microsoft Edge (computador ou Android). Neste navegador, digite a mensagem.');
+    return;
+  }
+  let finalSent=false;
+  rec=new SR(); rec.lang='pt-BR'; rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
+  rec.onresult=e=>{let t='',fin=false;for(const r of e.results){t+=r[0].transcript;if(r.isFinal)fin=true;} $('txt').value=t; if(fin&&!finalSent){finalSent=true;stopMic();send(t);} };
+  rec.onerror=e=>{const m=ERR[e.error]; if(m) micMsg(m); else if(m!=='') micMsg('A fala não funcionou ('+e.error+'). Pode digitar a mensagem.'); stopMic();};
+  rec.onend=()=>{ if(listening && !finalSent && $('txt').value.trim()){ finalSent=true; const t=$('txt').value; stopMic(); send(t); } else stopMic(); };
+  $('mic').onclick=()=>{
+    if(listening){try{rec.stop();}catch(_){} return;}
+    if(!window.isSecureContext){micMsg('A fala só funciona com o jogo aberto pelo site (https://qualicx.com.br/jogo.html). Por enquanto, digite.');return;}
+    finalSent=false;
+    try{rec.start();listening=true;$('mic').classList.add('on');$('txt').value='';$('txt').placeholder='Pode falar… (toque de novo para parar)';}
+    catch(err){stopMic();micMsg('Não consegui ligar o microfone agora. Tente de novo em alguns segundos.');}
+  };
+}
+function stopMic(){listening=false;$('mic').classList.remove('on');$('txt').placeholder='Escreva como você falaria com o atendente…';}
+
+/* ---------- eventos ---------- */
+$('start').onclick=start;
+$('form').onsubmit=e=>{e.preventDefault();send($('txt').value);};
+$('quit').onclick=finish;
+$('restart').onclick=()=>{S=null;$('game').style.display='none';$('setup').style.display='block';};
+$('again').onclick=()=>{S=null;$('end').style.display='none';$('setup').style.display='block';window.scrollTo({top:0,behavior:'smooth'});};
+$('other').onclick=()=>{selMode=S.mode==='good'?'bad':'good';[...$('modes').children].forEach((c,i)=>c.setAttribute('aria-pressed',Object.keys(MODES)[i]===selMode?'true':'false'));start();};
+buildChoices(); setupMic();
+})();
+</script>
+</body>
+</html>
