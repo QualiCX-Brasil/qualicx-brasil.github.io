@@ -235,6 +235,7 @@ jobs:
           </main>
           <footer><div class="wrap"><div class="brand">QualiCX <span>Brasil</span></div>
           <p>Revista independente de Qualidade, Customer Experience e Contact Center.</p>
+          <p><a class="btn" href="https://www.linkedin.com/company/qualicx-brasil/" target="_blank" rel="noopener">Siga a QualiCX Brasil no LinkedIn</a></p>
           <nav>{rodape}</nav>
           <p>Editor: <a href="autor.html">André Luiz Maciel</a> · ORCID <a href="https://orcid.org/0009-0000-1747-1392">0009-0000-1747-1392</a> · Textos sob licença CC BY 4.0, salvo indicação. Manchetes de terceiros pertencem aos respectivos veículos; as ilustrações são artes abstratas geradas pelo QualiCX Brasil.</p></div></footer>
           </body></html>
