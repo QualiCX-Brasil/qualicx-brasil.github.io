@@ -208,7 +208,7 @@ ART = [('artigos/estudo-consumidor-gov-3t-2026.html', 'Responder não é resolve
 CAPAS = {'artigos/qualidade-nao-e-controle.html': 'img/capas/qualidade-nao-e-controle.png', 'artigos/nao-so-de-call-center.html': 'img/capas/nao-so-de-call-center.png', 'artigos/expertise360-atendimento-protagonista.html': 'img/eventos/expertise360-andre-gisele.jpg'}
 def capa_html(pg):
     f = CAPAS.get(pg)
-    return f'<img src="{f}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">' if f and (B/f).exists() else ''
+    return f'<img src="{f}" alt="Capa do artigo" loading="lazy" style="width:100%;height:100%;object-fit:cover">' if f and (B/f).exists() else ''
 def arow(a):
     doi = f' · DOI {a[4]}' if a[4] else (' · código aberto' if 'nps' in a[0] else '')
     return (f'<a class="arow" href="{a[0]}"><div class="art">{capa_html(a[0]) or arte(a[0], a[5], 400, 300, "artigo")}</div><div><span class="kicker">Artigo</span>'
@@ -228,12 +228,13 @@ if IT:
 else:
     destaque, mais = '<p class="meta">A curadoria semanal começa na próxima segunda-feira.</p>', ''
 inicio = f'''<div class="wrap">
-<header class="masthead"><div><div class="edition">Edição de {atual} · Curadoria semanal</div><div class="brand">QualiCX <span>Brasil</span></div></div>
+<header class="masthead"><div><div class="edition">Edição de {atual} · Curadoria semanal</div><h1 class="brand" style="margin-bottom:0">QualiCX <span>Brasil</span></h1></div>
 <p class="tagline">Revista de Qualidade, Customer Experience e Contact Center. Notícias, artigos e boas práticas para quem transforma a Voz do Cliente em decisão.</p></header>
 {destaque}
 <h2 class="sec">Mais notícias da semana <a href="noticias.html">Ver todas →</a></h2>
 {mais}
 <div class="quote">“Não Só de Call Center Vive a Experiência do Cliente.”<small>André Luiz Maciel, editor</small></div>
+<section class="band" style="grid-template-columns:1fr"><div class="txt"><span class="kicker">Jogo · grátis</span><h3>Alô, Atendimento! Você aguentaria esse atendente?</h3><p class="meta" style="font-size:1rem">Escolha o cenário, converse com um atendente cordial ou com um preso no processo quebrado e veja seu placar de CSAT, FCR e esforço do cliente.</p><a class="btn" href="jogo.html">Jogar agora</a></div></section>
 <section class="band" style="grid-template-columns:200px 1fr;align-items:center"><div style="padding:28px"><img src="img/andre-luiz-maciel.jpg" alt="Foto de André Luiz Maciel" style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid var(--line)"></div><div class="txt" style="padding-left:0"><span class="kicker">Editor</span><h3 style="font-size:1.5rem">André Luiz Maciel</h3><p class="meta" style="font-size:1rem">Coordenador de Qualidade, com foco em Customer Experience e análise de dados em Contact Center. Autor de “Qualidade não é controle. É alavanca estratégica de resultado”.</p><a class="btn" href="autor.html">Sobre o editor</a> <a class="btn" href="palestras.html" style="background:transparent;border:1px solid var(--line)">Palestras e eventos</a></div></section>
 <h2 class="sec">Artigos <a href="artigos.html">Acervo →</a></h2>
 <div class="alist">{"".join(arow(a) for a in ART[:3])}</div>
@@ -244,7 +245,7 @@ inicio = f'''<div class="wrap">
 <div class="art">{arte("publique-banda", PUB_CORES, 700, 460, "colabore")}</div></section>
 </div>'''
 pagina('', 'QualiCX Brasil — Revista de Qualidade, CX e Contact Center',
-       'QualiCX Brasil: revista de Qualidade, Customer Experience e Contact Center, com notícias semanais, artigos, boas práticas e o Projeto Promotor. Editor: André Luiz Maciel.',
+       'QualiCX Brasil: revista de Qualidade, CX e Contact Center, com notícias semanais, artigos, estudos com dados abertos e ferramentas. Editor: André Luiz Maciel.',
        inicio, ld=LD_SITE or None, titulo_tag='QualiCX Brasil — Revista de Qualidade, CX e Contact Center')
 
 # ---------------- Notícias ----------------
