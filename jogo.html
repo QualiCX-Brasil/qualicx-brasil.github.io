@@ -96,12 +96,12 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;border-top:1px solid va
 .big{position:relative;overflow:hidden;background:linear-gradient(145deg,#13203a,#0f1622);border:2px solid var(--line);border-radius:20px;padding:22px;text-align:left;color:var(--fg);cursor:pointer;font:inherit;transition:transform .15s,border-color .15s}
 .big:hover{transform:translateY(-3px);border-color:var(--accent)}
 .big.alt{background:linear-gradient(145deg,#2a1a3a,#151020)}
-.big.alt:hover{border-color:#a78bfa}
+.big.alt:hover{border-color:#7dd3fc}
 .big .em{font-size:2.6rem;display:inline-block;animation:ring 2.2s infinite}
 .big h3{margin:8px 0 4px;font-size:1.3rem}
 .big p{margin:0;color:var(--muted);font-size:.95rem}
 .big .go{display:inline-block;margin-top:12px;font-weight:800;color:var(--accent2)}
-.big .tag{position:absolute;top:14px;right:14px;background:#a78bfa;color:#120b1d;font-weight:800;font-size:.72rem;padding:3px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.big .tag{position:absolute;top:14px;right:14px;background:#7dd3fc;color:#120b1d;font-weight:800;font-size:.72rem;padding:3px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
 @keyframes ring{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(-14deg)}70%{transform:rotate(14deg)}75%{transform:rotate(-10deg)}80%{transform:rotate(10deg)}85%{transform:rotate(0)}}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .snd{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:99px;padding:6px 12px;cursor:pointer;font:600 .85rem Inter,system-ui,sans-serif}
@@ -126,7 +126,7 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;border-top:1px solid va
 .qcli{font-size:1.2rem;font-weight:700;margin:6px 0 16px;background:var(--bg2);border-left:4px solid var(--bad);padding:12px 14px;border-radius:0 12px 12px 0}
 .qopts{display:grid;gap:10px}
 .qo{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:13px 15px;color:var(--fg);text-align:left;cursor:pointer;font:inherit;line-height:1.45;transition:border-color .15s,transform .1s}
-.qo:hover:not(:disabled){border-color:#a78bfa;transform:translateX(3px)}
+.qo:hover:not(:disabled){border-color:#7dd3fc;transform:translateX(3px)}
 .qo:disabled{cursor:default}
 .qo.best{border-color:var(--good);background:#0f1d18}
 .qo.ok{border-color:var(--warn);background:#1d1a10}
@@ -140,7 +140,7 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;border-top:1px solid va
 @media (prefers-reduced-motion:reduce){.big .em,.pop,.shake{animation:none}}
 </style>
 </head>
-<body>
+<body><!--qcx-nav--><nav aria-label="Seções da revista" style="position:sticky;top:0;z-index:50;background:rgba(7,9,13,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #222c3b;font:600 14px/1 Inter,system-ui,sans-serif"><div style="max-width:1180px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;overflow-x:auto;gap:2px;scrollbar-width:none"><a href="./" style="color:#e8edf4;text-decoration:none;font:800 18px/1 Fraunces,Georgia,serif;padding:6px 14px 6px 6px;white-space:nowrap">QualiCX <span style="color:#3b82f6">Brasil</span></a><a href="noticias.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Notícias</a><a href="artigos.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Artigos</a><a href="destaques.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Destaques</a><a href="boas-praticas.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Colaborações</a><a href="frases.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Frases</a><a href="indicadores.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Indicadores</a><a href="ferramentas.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Ferramentas</a><a href="jogo.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Jogo</a><a href="palestras.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Palestras</a><a href="publique.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Publique</a><a href="autor.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Sobre</a><a href="author.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">English</a></div></nav><!--/qcx-nav-->
 
 <main class="wrap">
 <div class="topbar"><p class="kicker">Jogo · QualiCX Brasil</p><button class="snd" id="snd" type="button" aria-pressed="false">🔇 Som desligado</button></div>
@@ -572,7 +572,7 @@ let toastT=null; function toast(t){const el=$('toast');el.textContent=t;el.class
 function confetti(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cv=$('confetti'),cx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
-  const cols=['#3b82f6','#22d3ee','#34d399','#fbbf24','#f87171','#a78bfa'];
+  const cols=['#3b82f6','#22d3ee','#34d399','#fbbf24','#f87171','#7dd3fc'];
   const P=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:Math.random()*6.28,s:5+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
   let f=0;(function draw(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore();});if(++f<200)requestAnimationFrame(draw);else cx.clearRect(0,0,cv.width,cv.height);})();
   [523,659,784].forEach((n,i)=>setTimeout(()=>beep(n,.15),i*120));
