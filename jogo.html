@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alô, Atendimento! | Jogo de CX do QualiCX Brasil</title>
-<meta name="description" content="Jogo gratuito e bem-humorado: você é o cliente e conversa com um atendente cordial ou com um atendente preso no processo quebrado. Aprenda Qualidade, FCR, CSAT e esforço do cliente jogando.">
+<meta name="description" content="Jogo grátis e bem-humorado de atendimento: seja o cliente diante de três tipos de atendente ou encare o Desafio da Qualidade como atendente. Pontos, medalhas e lições de FCR, CSAT e esforço do cliente.">
 <meta name="author" content="André Luiz Maciel">
 <link rel="canonical" href="https://qualicx.com.br/jogo.html">
 <meta property="og:title" content="Alô, Atendimento! — você aguentaria esse atendente?">
-<meta property="og:description" content="Escolha o cenário, fale com o atendente e veja seu placar de CSAT, FCR e esforço do cliente. Um jogo do QualiCX Brasil.">
+<meta property="og:description" content="Seja o cliente ou seja o atendente: 9 clientes, 20 segundos para cada resposta. Quantos pontos você faz? Um jogo do QualiCX Brasil.">
 <meta property="og:url" content="https://qualicx.com.br/jogo.html">
 <meta property="og:type" content="website">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Game","name":"Alô, Atendimento!","url":"https://qualicx.com.br/jogo.html","inLanguage":"pt-BR","author":{"@type":"Person","name":"André Luiz Maciel","url":"https://qualicx.com.br/autor.html"},"publisher":{"@type":"Organization","name":"QualiCX Brasil","url":"https://qualicx.com.br/"},"description":"Jogo educativo e bem-humorado sobre qualidade no atendimento ao cliente.","license":"https://creativecommons.org/licenses/by/4.0/"}</script>
@@ -91,16 +91,76 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;border-top:1px solid va
   .meters{margin-top:0}
   .chat{height:62vh}
 }
+/* v2: home, desafio, medalhas */
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:22px 0}
+.big{position:relative;overflow:hidden;background:linear-gradient(145deg,#13203a,#0f1622);border:2px solid var(--line);border-radius:20px;padding:22px;text-align:left;color:var(--fg);cursor:pointer;font:inherit;transition:transform .15s,border-color .15s}
+.big:hover{transform:translateY(-3px);border-color:var(--accent)}
+.big.alt{background:linear-gradient(145deg,#2a1a3a,#151020)}
+.big.alt:hover{border-color:#a78bfa}
+.big .em{font-size:2.6rem;display:inline-block;animation:ring 2.2s infinite}
+.big h3{margin:8px 0 4px;font-size:1.3rem}
+.big p{margin:0;color:var(--muted);font-size:.95rem}
+.big .go{display:inline-block;margin-top:12px;font-weight:800;color:var(--accent2)}
+.big .tag{position:absolute;top:14px;right:14px;background:#a78bfa;color:#120b1d;font-weight:800;font-size:.72rem;padding:3px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(-14deg)}70%{transform:rotate(14deg)}75%{transform:rotate(-10deg)}80%{transform:rotate(10deg)}85%{transform:rotate(0)}}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.snd{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:99px;padding:6px 12px;cursor:pointer;font:600 .85rem Inter,system-ui,sans-serif}
+.back{background:none;border:0;color:var(--accent2);cursor:pointer;font:600 .95rem Inter,system-ui,sans-serif;padding:0;margin-top:18px}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px}
+.md{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:.8rem;color:var(--muted);line-height:1.3}
+.md .i{font-size:1.7rem;display:block;filter:grayscale(1);opacity:.35}
+.md.on{border-color:#a16207;color:var(--fg);background:#1d1a10}
+.md.on .i{filter:none;opacity:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140%);background:#1d1a10;border:1px solid #a16207;color:#fde68a;padding:12px 18px;border-radius:14px;font-weight:700;z-index:50;transition:transform .35s,opacity .35s;max-width:calc(100% - 32px);opacity:0;visibility:hidden}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+.pts{font-size:2.4rem;font-weight:900;color:var(--warn);margin:6px 0 0}
+.queue{align-self:center;background:#151b26;border:1px dashed var(--line);border-radius:12px;padding:8px 14px;color:var(--muted);font-size:.88rem;text-align:center}
+/* desafio */
+#quiz,#qend,#setup{display:none}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700}
+.qhead .streak{color:var(--warn)}
+.timer{height:10px;background:#1d2430;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--good),var(--accent2));transition:width .1s linear}
+.qctx{color:var(--accent2);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.qcli{font-size:1.2rem;font-weight:700;margin:6px 0 16px;background:var(--bg2);border-left:4px solid var(--bad);padding:12px 14px;border-radius:0 12px 12px 0}
+.qopts{display:grid;gap:10px}
+.qo{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:13px 15px;color:var(--fg);text-align:left;cursor:pointer;font:inherit;line-height:1.45;transition:border-color .15s,transform .1s}
+.qo:hover:not(:disabled){border-color:#a78bfa;transform:translateX(3px)}
+.qo:disabled{cursor:default}
+.qo.best{border-color:var(--good);background:#0f1d18}
+.qo.ok{border-color:var(--warn);background:#1d1a10}
+.qo.badc{border-color:var(--bad);background:#1c1214}
+.qfb{margin-top:14px;padding:12px 14px;border-radius:12px;background:#121826;border:1px solid var(--line);display:none}
+.qfb b{display:block;margin-bottom:2px}
+.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.big .em,.pop,.shake{animation:none}}
 </style>
 </head>
-<body><!--qcx-nav--><nav aria-label="Seções da revista" style="position:sticky;top:0;z-index:50;background:rgba(7,9,13,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #222c3b;font:600 14px/1 Inter,system-ui,sans-serif"><div style="max-width:1180px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;overflow-x:auto;gap:2px;scrollbar-width:none"><a href="./" style="color:#e8edf4;text-decoration:none;font:800 18px/1 Fraunces,Georgia,serif;padding:6px 14px 6px 6px;white-space:nowrap">QualiCX <span style="color:#3b82f6">Brasil</span></a><a href="noticias.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Notícias</a><a href="artigos.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Artigos</a><a href="destaques.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Destaques</a><a href="boas-praticas.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Colaborações</a><a href="frases.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Frases</a><a href="indicadores.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Indicadores</a><a href="ferramentas.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Ferramentas</a><a href="jogo.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Jogo</a><a href="palestras.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Palestras</a><a href="publique.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Publique</a><a href="autor.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">Sobre</a><a href="author.html" style="color:#c9d3e0;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:8px">English</a></div></nav><!--/qcx-nav-->
+<body>
 
 <main class="wrap">
-<p class="kicker">Jogo · QualiCX Brasil</p>
+<div class="topbar"><p class="kicker">Jogo · QualiCX Brasil</p><button class="snd" id="snd" type="button" aria-pressed="false">🔇 Som desligado</button></div>
 <h1>Alô, Atendimento! 📞</h1>
-<p class="lead">Você é o cliente. Escolha onde quer ser atendido e com qual atendente vai dar de cara: o cordial, que resolve, ou o que ficou preso no processo quebrado. Digite (ou fale) do seu jeito e veja, no fim, o seu placar de satisfação, resolução e esforço.</p>
+<p class="lead">Um jogo grátis e bem-humorado sobre atendimento. Seja o cliente e tente sobreviver ao atendente, ou vista o headset e prove que você sabe resolver. Ganhe pontos, colecione medalhas e desafie os colegas.</p>
+
+<section id="home">
+  <div class="hero">
+    <button class="big" type="button" id="goCli"><span class="em">📞</span><h3>Seja o cliente</h3><p>Escolha o cenário e o atendente: o cordial, o do processo quebrado ou o da meta de tempo. Digite ou fale e veja até onde vai a sua paciência.</p><span class="go">Ligar agora →</span></button>
+    <button class="big alt" type="button" id="goQuiz"><span class="tag">Novo</span><span class="em">🎧</span><h3>Seja o atendente</h3><p>Desafio da Qualidade: 9 clientes, 20 segundos para cada resposta. Acerte em sequência, ganhe bônus de tempo e descubra o seu nível.</p><span class="go">Aceitar o desafio →</span></button>
+  </div>
+  <div class="card">
+    <h2>🏅 Suas medalhas <span class="note" id="mcount"></span></h2>
+    <div class="medals" id="medals"></div>
+    <p class="note" style="margin:10px 0 0">As medalhas ficam salvas só neste navegador.</p>
+  </div>
+</section>
 
 <section id="setup">
+  <button class="back" type="button" data-home>← Voltar ao início</button>
   <div class="card">
     <h2>1. Onde você vai ser atendido?</h2>
     <div class="choices" id="scens"></div>
@@ -143,6 +203,7 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;border-top:1px solid va
     <p class="kicker" style="margin-top:0">Placar do atendimento</p>
     <p class="verdict" id="verdict"></p>
     <p class="lead" id="vsub" style="margin:6px 0 0"></p>
+    <p class="pts" id="pts"></p>
     <div class="score" id="score"></div>
     <h2>O que esse atendimento ensina</h2>
     <ul class="les" id="les"></ul>
@@ -150,6 +211,8 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;border-top:1px solid va
       <button class="btn" id="other">Jogar com o outro atendente</button>
       <button class="btn ghost" id="again">Escolher outro cenário</button>
       <a class="btn ghost" id="share" target="_blank" rel="noopener" style="text-decoration:none">Compartilhar no LinkedIn</a>
+      <button class="btn ghost" type="button" data-card="cli">🖼️ Imagem do placar</button>
+      <button class="btn ghost" type="button" data-home>Início</button>
     </div>
   </div>
   <blockquote>“Não Só de Call Center Vive a Experiência do Cliente.” — André Luiz Maciel<br><span class="note">Quando o atendente não tem autonomia, sistema ou informação, quem paga é o cliente. A Qualidade existe para achar a causa e levá-la a quem pode corrigi-la.</span></blockquote>
@@ -158,6 +221,38 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem;border-top:1px solid va
     <p style="margin:0">Leia o estudo <a href="artigos/estudo-consumidor-gov-3t-2026.html">“Responder não é resolver”</a>, use as <a href="ferramentas.html">calculadoras de Qualidade</a> ou veja como medir <a href="indicadores.html">FCR, CSAT e esforço do cliente</a>. E assine a newsletter <a href="https://www.linkedin.com/in/andr%C3%A9-luiz-maciel-622a52119/" target="_blank" rel="noopener">“Qualidade não é controle”</a> no LinkedIn.</p>
   </div>
 </section>
+
+<section id="quiz">
+  <button class="back" type="button" data-home>← Sair do desafio</button>
+  <div class="card" id="qcard">
+    <div class="qhead"><span id="qnum">Cliente 1 de 9</span><span class="streak" id="qstreak"></span><span>⭐ <span id="qpts">0</span> pts</span></div>
+    <div class="timer"><i id="qtime"></i></div>
+    <div class="qctx" id="qctx"></div>
+    <div class="qcli" id="qcli"></div>
+    <div class="qopts" id="qopts"></div>
+    <div class="qfb" id="qfb"></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="qnext" style="display:none">Próximo cliente →</button></div>
+  </div>
+</section>
+
+<section id="qend">
+  <div class="card">
+    <p class="kicker" style="margin-top:0">Resultado do desafio</p>
+    <p class="verdict" id="qverdict"></p>
+    <p class="pts" id="qfinal"></p>
+    <p class="lead" id="qsub" style="margin:6px 0 0"></p>
+    <div class="score" id="qscore"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" type="button" id="qagain">Jogar de novo</button>
+      <a class="btn ghost" id="qshare" target="_blank" rel="noopener" style="text-decoration:none">Desafiar no LinkedIn</a>
+      <button class="btn ghost" type="button" data-card="quiz">🖼️ Imagem do placar</button>
+      <button class="btn ghost" type="button" data-home>Início</button>
+    </div>
+  </div>
+  <blockquote>“Qualidade não é controle. É alavanca estratégica de resultado.” — André Luiz Maciel<br><span class="note">Quase todo erro de atendimento tem uma causa fora do atendente: sistema, processo, regra ou falta de informação. Encontrá-la é o trabalho da Qualidade.</span></blockquote>
+</section>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status"></div>
 </main>
 <footer><div class="wrap">QualiCX Brasil · Jogo criado por André Luiz Maciel · CC BY 4.0 · Personagens e empresas fictícios · <a href="./">Voltar ao site</a></div></footer>
 
@@ -201,9 +296,10 @@ const SCEN={
 /* ---------- atendentes ---------- */
 const MODES={
  good:{ic:'😊',t:'Atendente cordial',d:'Escuta, assume o problema e resolve no primeiro contato.'},
- bad:{ic:'🙃',t:'Atendente do processo quebrado',d:'Sem autonomia, sem sistema e cheio de jargão. Muito sarcasmo.'}
+ bad:{ic:'🙃',t:'Atendente do processo quebrado',d:'Sem autonomia, sem sistema e cheio de jargão. Muito sarcasmo.'},
+ rush:{ic:'⏱️',t:'Atendente da meta de tempo',d:'Precisa desligar em 2 minutos. Resolver é opcional; o cronômetro, não.'}
 };
-const NAMES={good:['Ana','Rafael','Júlia','Bruno'],bad:['Kléber','Sheila','Wanderson','Rosângela']};
+const NAMES={good:['Ana','Rafael','Júlia','Bruno'],bad:['Kléber','Sheila','Wanderson','Rosângela'],rush:['Thiago','Vanessa','Diego','Patrícia']};
 
 /* ---------- intenções ---------- */
 const INT=[
@@ -250,6 +346,24 @@ const R={
   raiva:[['Senhor, compreendo sua frustração. (script, linha 47) Compreendo sua frustração. (script, linha 48) Compreendo sua frustração.','Empatia de roteiro, sem ação, irrita mais do que acalma.',{p:-15,c:-.5}],['O senhor está alterado. Se continuar assim, vou ter que encerrar o atendimento. A gente preza pelo respeito. Inclusive, a ligação está sendo gravada para fins de… sei lá, de treinamento?','Ameaçar encerrar um cliente que está com razão transforma problema em crise.',{p:-18,c:-.6}]],
   ameaca:[['Pode ir no {canal}, senhor. A gente responde lá rapidinho. Lá a gente até resolve, porque fica público.','Quando a empresa só resolve no canal público, ela ensina o cliente a reclamar em público. O canal próprio falhou antes.',{p:-12,c:-.4,e:1}]],
   agradece:[['Em nome {daco}, agradecemos o seu contato. Em instantes você vai receber uma pesquisa de satisfação. Se der nota baixa, eu perco minha meta, tá? 😉','Pedir nota alta contamina a pesquisa: o CSAT deixa de medir a experiência.',{p:-5,c:-.3,end:1}]],
+  fallback:'BADFB'
+ },
+ rush:{
+  saudacao:[['{co}, {nome}. Fala rápido, por favor, que a fila está grande. Em que posso ajudar? (cronômetro: 0:12)','Quando a meta é só tempo, a pressa aparece para o cliente já na primeira frase.',{p:-5,c:-.2}]],
+  problema:[['Entendi, entendi. Vou abrir um chamado para o {area} e eles retornam em {prazo}. Mais alguma coisa? Não? Ótimo, obrigado, tchau!','Encerrar com “abri um chamado” melhora o tempo médio (TMA) e piora a resolução: o cliente volta a ligar.',{p:-14,c:-.5,e:1}],['Isso é rapidinho: é só o senhor entrar no site, aba 7, subaba 3, e fazer sozinho. Pronto, resolvido!','Empurrar o cliente para o autosserviço sem ajudar transfere o esforço para ele.',{p:-12,c:-.4,e:2}],['(muito rápido) Senhor-o-sistema-indica-normalidade-vou-registrar-sua-manifestação-protocolo-por-SMS-a-{co}-agradece-tenha-um-bom-dia.','Falar rápido para bater meta é ouvir pouco. A Qualidade mede se o cliente entendeu.',{p:-14,c:-.5,e:1}]],
+  cancelar:[['Pronto, já cancelei! Ah, era só uma dúvida? Bom, agora já foi. Mais alguma coisa?','Agir sem confirmar o pedido para ganhar tempo gera erro e recontato.',{p:-15,c:-.6,e:2}]],
+  reembolso:[['Registrei o reembolso, o {area} analisa em {prazo}. Pronto. Mais alguma coisa?','Registrar sem dono e sem prazo real é empurrar o problema para a frente.',{p:-12,c:-.4,e:1}]],
+  gerente:[['Supervisor? Isso vai estourar meu tempo. Faz assim: liga de novo daqui a pouco que cai com outra pessoa.','Mandar o cliente ligar de novo aumenta o volume e o recontato da própria operação.',{p:-15,c:-.5,e:2}]],
+  humano:[['Sou humano, só que com cronômetro. Estou no minuto 1:58. Vamos acelerar?','O cronômetro aparece para o cliente quando a meta é só tempo.',{p:-10,c:-.4}]],
+  repetir:[['Sem tempo para ler o histórico, senhor. Me resume em cinco palavras?','Pular o histórico para ganhar segundos faz o cliente repetir tudo.',{p:-14,c:-.5,e:2}]],
+  protocolo:[['O protocolo vai por SMS. Ou não, depende da operadora. Mais alguma coisa? Tchau!','Encerrar antes de confirmar o que o cliente precisa é desligamento disfarçado.',{p:-12,c:-.4,e:1}]],
+  prazo:[['Prazo de {prazo}. Pode ser que antes. Agora preciso liberar a linha.','Prazo dito às pressas não é compromisso.',{p:-10,c:-.4,e:1}]],
+  raiva:[['Calma, senhor, assim a gente perde tempo. Respira, que eu tenho meta.','Pedir calma para ganhar tempo invalida a emoção do cliente.',{p:-16,c:-.6}]],
+  ameaca:[['Pode registrar, senhor. Lá o prazo de resposta é maior, aí nem conta no meu tempo médio.','Indicador mal desenhado empurra o problema para fora, onde ele custa mais caro.',{p:-12,c:-.4,e:1}]],
+  agradece:[['Obrigado! Tchau! (desligou antes de você terminar a frase)','Encerramento abrupto derruba a percepção, mesmo quando algo foi feito.',{p:-3,c:-.2,end:1}]],
+  fallback:[['Não entendi, mas vou registrar como “dúvida geral”. Mais alguma coisa?','Classificar errado para encerrar rápido esconde a causa real nos relatórios.',{p:-9,c:-.3,e:1}],['O senhor pode ser mais objetivo? O tempo está correndo.','A pressa transfere o esforço da empresa para o cliente.',{p:-9,c:-.3}]]
+ },
+ _badfb:{
   fallback:[['Não entendi, senhor. Pode repetir mais devagar? E mais alto. E de outro jeito.','Fazer o cliente repetir aumenta o esforço.',{p:-8,c:-.3,e:1}],['Isso aí não aparece na minha tela. Se não aparece na minha tela, não existe.','O sistema limita o atendente; o cliente paga o preço.',{p:-9,c:-.3}],['Um momento… (o sistema travou) … (o sistema voltou) … o senhor ainda está aí? Qual era mesmo o problema?','Sistema lento vira tempo de espera e repetição para o cliente.',{p:-10,c:-.3,e:1}]]
  }
 };
@@ -270,7 +384,8 @@ function detect(text){
 function saud(){const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';}
 function fill(s){const sc=SCEN[S.scen];return s.replace(/\{saud\}/g,saud()).replace(/\{nome\}/g,S.nome).replace(/\{daco\}/g,sc.daco).replace(/\{co\}/g,sc.co).replace(/\{prazo\}/g,sc.prazo).replace(/\{area\}/g,sc.area).replace(/\{ok\}/g,sc.ok).replace(/\{proto\}/g,S.proto).replace(/\{canal\}/g,S.scen==='call'?'Reclame Aqui, na Anatel, no Procon':'Reclame Aqui, no Procon');}
 function pick(k){
-  const bank=R[S.mode][k];
+  let bank=R[S.mode][k];
+  if(bank==='BADFB') bank=R._badfb.fallback;
   if(bank==='SCEN'){const arr=SCEN[S.scen].bad;const i=(S.used[k]||0)%arr.length;S.used[k]=(S.used[k]||0)+1;return [arr[i],SCEN_BAD_LESSON,{p:-15,c:-.6,e:1}];}
   const i=(S.used[k]||0)%bank.length; S.used[k]=(S.used[k]||0)+1; return bank[i];
 }
@@ -295,8 +410,9 @@ function face(mode,acc,mood){
   const accs=acc==='headset'
     ?'<path d="M48 96 Q48 40 100 40 Q152 40 152 96" stroke="#334155" stroke-width="7" fill="none"/><rect x="38" y="88" width="16" height="28" rx="6" fill="#3b82f6"/><rect x="146" y="88" width="16" height="28" rx="6" fill="#3b82f6"/><path d="M46 114 Q50 140 82 140" stroke="#334155" stroke-width="4" fill="none"/><circle cx="84" cy="140" r="5" fill="#22d3ee"/>'
     :'<rect x="120" y="186" width="44" height="22" rx="4" fill="#e2e8f0"/><rect x="126" y="192" width="32" height="4" fill="#3b82f6"/><rect x="126" y="199" width="22" height="3" fill="#94a3b8"/>';
-  const sweat=(mode==='bad'&&mood<0)?'<path d="M150 70 Q156 82 150 88 Q144 82 150 70" fill="#7dd3fc"/>':'';
-  return '<svg viewBox="0 0 200 220" role="img" aria-label="Atendente"><rect x="40" y="170" width="120" height="60" rx="30" fill="'+(mode==='good'?'#2563eb':'#64748b')+'"/><circle cx="100" cy="100" r="56" fill="'+skin+'"/><path d="M44 92 Q46 40 100 38 Q154 40 156 92 Q140 60 100 62 Q60 60 44 92Z" fill="'+hair+'"/>'+eyes+mouth+accs+sweat+'</svg>';
+  const sweat=((mode!=='good')&&mood<0)||mode==='rush'?'<path d="M150 70 Q156 82 150 88 Q144 82 150 70" fill="#7dd3fc"/>':'';
+  const clock=mode==='rush'?'<circle cx="166" cy="40" r="22" fill="#fbbf24"/><circle cx="166" cy="40" r="17" fill="#fff"/><path d="M166 40 L166 28 M166 40 L175 44" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>':'';
+  return '<svg viewBox="0 0 200 220" role="img" aria-label="Atendente">'+clock+'<rect x="40" y="170" width="120" height="60" rx="30" fill="'+(mode==='good'?'#2563eb':mode==='rush'?'#d97706':'#64748b')+'"/><circle cx="100" cy="100" r="56" fill="'+skin+'"/><path d="M44 92 Q46 40 100 38 Q154 40 156 92 Q140 60 100 62 Q60 60 44 92Z" fill="'+hair+'"/>'+eyes+mouth+accs+sweat+'</svg>';
 }
 
 /* ---------- jogo ---------- */
@@ -304,9 +420,9 @@ function start(){
   const sc=SCEN[selScen];
   const nm=NAMES[selMode][Math.floor(Math.random()*4)];
   S={scen:selScen,mode:selMode,nome:nm,pac:100,csat:3,ces:0,res:false,turns:0,used:{},lessons:[],over:false,proto:String(Date.now()).slice(-8)};
-  $('setup').style.display='none'; $('end').style.display='none'; $('game').style.display='block';
+  show('game');
   $('face').innerHTML=face(selMode,sc.acc,0);
-  $('atName').textContent=nm+(selMode==='good'?' 😊':' 🙃');
+  $('atName').textContent=nm+' '+MODES[selMode].ic;
   $('atRole').textContent=sc.role+' · '+sc.co;
   $('ctx').textContent='📍 '+sc.ctx;
   $('log').innerHTML='';
@@ -314,9 +430,15 @@ function start(){
   sc.sug.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>send(s);$('sug').appendChild(b);});
   meters();
   sys('Atendimento iniciado. Escreva como você falaria de verdade.');
-  const open = selMode==='good' ? '{saud}! Aqui é {nome}, {daco}. Como posso te ajudar?' : '{co}, {nome}, bom dia. (são '+new Date().getHours()+'h) Em que posso estar ajudando?';
-  bot(fill(open),null,0);
-  setTimeout(()=>$('txt').focus(),300);
+  const open = selMode==='good' ? '{saud}! Aqui é {nome}, {daco}. Como posso te ajudar?' : selMode==='rush' ? '{co}, {nome}. Fala rápido, por favor, que a fila está grande.' : '{co}, {nome}, bom dia. (são '+new Date().getHours()+'h) Em que posso estar ajudando?';
+  const opening=()=>{bot(fill(open),null,0);busy=false;$('send').disabled=false;setTimeout(()=>$('txt').focus(),300);};
+  if(selMode==='good'||!(SCEN[selScen].acc==='headset')){ opening(); }
+  else {
+    busy=true; $('send').disabled=true;
+    const q=document.createElement('div'); q.className='queue'; $('log').appendChild(q);
+    const steps=['🎵 Sua ligação é muito importante para nós…','🎵 Posição na fila: 7','🎵 Para sua comodidade, acesse nosso site…','🎵 Posição na fila: 1. Atendendo!'];
+    let i=0; const tick=()=>{ if(!S||S.over) return; q.textContent=steps[i]; beep(330+i*60,.08); i++; if(i<steps.length) setTimeout(tick,900); else setTimeout(opening,700); }; tick();
+  }
   window.scrollTo({top:$('game').offsetTop-70,behavior:'smooth'});
 }
 function sys(t){const d=document.createElement('div');d.className='msg sys';d.textContent=t;$('log').appendChild(d);scroll();}
@@ -325,6 +447,7 @@ function bot(text,lesson,delay){
   const l=$('log');const ty=document.createElement('div');ty.className='typing';ty.textContent=S.nome+' está digitando…';
   setTimeout(()=>{l.appendChild(ty);scroll();},delay?150:0);
   return new Promise(res=>setTimeout(()=>{ty.remove();const d=document.createElement('div');d.className='msg at';d.textContent=text;l.appendChild(d);
+    beep(S.mode==='good'?660:440,.06);
     if(lesson){const tp=document.createElement('div');tp.className='tip '+(S.mode==='good'?'good':'bad');tp.innerHTML='<b>'+(S.mode==='good'?'✅ Boa prática':'🔍 O que deu errado')+'</b>';tp.appendChild(document.createTextNode(lesson));l.appendChild(tp);}
     scroll();res();},delay===0?50:Math.min(1600,600+text.length*6)));
 }
@@ -343,33 +466,45 @@ async function send(text){
   let k=detect(text);
   if(S.mode==='good'&&S.res&&k==='problema') k='agradece';
   const [t,les,ef]=pick(k);
-  S.pac=Math.min(100,S.pac+(ef.p||0)); S.csat+=(ef.c||0); S.ces+=(ef.e||0); if(S.mode==='bad') S.ces+=0.5;
+  S.pac=Math.min(100,S.pac+(ef.p||0)); S.csat+=(ef.c||0); S.ces+=(ef.e||0); if(S.mode==='bad') S.ces+=0.5; if(S.mode==='rush') S.ces+=0.3;
   if(ef.res) S.res=true;
   if(les && !S.lessons.includes(les)) S.lessons.push(les);
-  $('face').innerHTML=face(S.mode,SCEN[S.scen].acc,(S.mode==='bad'&&S.pac<50)?-1:0);
+  $('face').innerHTML=face(S.mode,SCEN[S.scen].acc,(S.mode!=='good'&&S.pac<50)?-1:0);
   await bot(fill(t),les);
   meters();
   busy=false; $('send').disabled=false;
   if(ef.end){ S.over=true; return setTimeout(finish,1400); }
   if(S.pac<=0){ S.over=true; sys(S.scen==='loja'||S.scen==='hotel'?'O cliente pegou as coisas e foi embora, já digitando a reclamação no celular.':'O cliente desligou e foi direto para o Reclame Aqui.'); return setTimeout(finish,1600); }
+  if(S.mode==='rush'&&S.turns>=5){ S.over=true; sys('📴 '+S.nome+' encerrou o atendimento: tempo médio batido, problema não resolvido.'); return setTimeout(finish,1600); }
   if(S.mode==='good'&&S.res&&S.turns>=2&&!S.hintShown){S.hintShown=true;sys('Dica: quando estiver satisfeito, agradeça para encerrar.');}
   if(S.turns>=10){ S.over=true; sys('O atendimento já passou de 10 trocas de mensagem. Hora de ver o placar.'); setTimeout(finish,1400); }
 }
 function finish(){
   if(!S) return; S.over=true;
-  $('game').style.display='none'; $('end').style.display='block';
+  show('end');
   const c=Math.max(1,Math.min(5,S.csat)), p=Math.max(0,Math.round(S.pac));
   let v,sub;
   if(S.res&&c>=4){v='🏆 Cliente encantado (e fiel)';sub='Resolvido no primeiro contato, sem transferência e sem repetição. É isso que segura cliente.';}
   else if(S.res){v='👍 Resolvido, mas deu trabalho';sub='O problema foi resolvido, mas o caminho podia ter sido mais curto.';}
   else if(p<=0){v='📣 Cliente foi parar no Reclame Aqui';sub='A paciência acabou antes da solução. Mais um caso que vai aparecer no indicador público, e não no seu.';}
+  else if(S.mode==='rush'){v='⏱️ Tempo médio batido, cliente perdido';sub='O atendimento foi curto, mas não resolveu. A meta melhorou no painel, e o cliente liga de novo amanhã.';}
   else {v='😐 Atendido, mas não resolvido';sub='Teve resposta, mas não teve solução. Responder não é resolver.';}
   $('verdict').textContent=v; $('vsub').textContent=sub;
+  const pts=Math.max(0,Math.round(c*150+(S.res?250:0)+p*2-S.ces*20+(S.mode!=='good'?S.turns*15:0)));
+  $('pts').textContent='⭐ '+pts+' pontos';
+  LAST={tipo:'cli',titulo:v,pts:pts,linha:'CSAT '+c.toFixed(1).replace('.',',')+'/5 · '+(S.res?'resolvido no 1º contato':'não resolvido')+' · '+SCEN[S.scen].co};
+  const pl=getM('_scen')||[]; if(!pl.includes(S.scen)){pl.push(S.scen);setM('_scen',pl);}
+  if(S.mode==='good'&&S.res) award('cordial');
+  if(S.mode==='bad'&&p>0&&S.turns>=6) award('monge');
+  if(p<=0) award('reclame');
+  if(S.mode==='rush') award('tma');
+  if(pl.length>=4) award('turista');
+  if(S.res&&c>=4) confetti(); else beep(220,.25);
   const ces=S.ces<=1?'Baixo':S.ces<=4?'Médio':'Alto';
   $('score').innerHTML=[['CSAT estimado',c.toFixed(1).replace('.',',')+' / 5'],['Resolvido no 1º contato (FCR)',S.res?'Sim':'Não'],['Esforço do cliente',ces],['Paciência restante',p+'%'],['Mensagens trocadas',S.turns]].map(x=>'<div class="s"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('');
   $('les').innerHTML=(S.lessons.length?S.lessons:['Converse mais com o atendente para ver as lições.']).map(l=>'<li>'+l.replace(/</g,'&lt;')+'</li>').join('');
-  $('other').textContent=S.mode==='good'?'Agora jogue com o atendente do processo quebrado 🙃':'Agora veja como o atendente cordial resolveria 😊';
-  const txt=encodeURIComponent('Joguei o “Alô, Atendimento!” do QualiCX Brasil: '+v+'. CSAT '+c.toFixed(1).replace('.',',')+'/5. Você aguentaria esse atendente?');
+  $('other').textContent=S.mode==='good'?'Agora encare o atendente do processo quebrado 🙃':'Agora veja como o atendente cordial resolveria 😊';
+  const txt=encodeURIComponent('Joguei o “Alô, Atendimento!” do QualiCX Brasil: '+v+'. Fiz '+pts+' pontos. Você aguentaria esse atendente?');
   $('share').href='https://www.linkedin.com/feed/?shareActive=true&text='+txt+'%20https%3A%2F%2Fqualicx.com.br%2Fjogo.html';
   window.scrollTo({top:$('end').offsetTop-70,behavior:'smooth'});
 }
@@ -406,14 +541,170 @@ function setupMic(){
 }
 function stopMic(){listening=false;$('mic').classList.remove('on');$('txt').placeholder='Escreva como você falaria com o atendente…';}
 
+/* ---------- telas ---------- */
+const SECS=['home','setup','game','end','quiz','qend'];
+function show(id){SECS.forEach(s=>$(s).style.display=s===id?'block':'none'); if(id!=='quiz') stopTimer();}
+function top0(){window.scrollTo({top:0,behavior:'smooth'});}
+
+/* ---------- som (opcional) ---------- */
+let SOUND=false, AC=null;
+function beep(f,d){ if(!SOUND) return; try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.06,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(_){} }
+$('snd').onclick=()=>{SOUND=!SOUND;$('snd').textContent=SOUND?'🔊 Som ligado':'🔇 Som desligado';$('snd').setAttribute('aria-pressed',String(SOUND));if(SOUND)beep(523,.1);};
+
+/* ---------- medalhas ---------- */
+const MEDALS=[
+ ['cordial','🏆','Cliente encantado','Resolva com o atendente cordial'],
+ ['monge','🧘','Paciência de monge','Aguente 6 mensagens no processo quebrado'],
+ ['reclame','📣','Parei no Reclame Aqui','Perca toda a paciência'],
+ ['tma','⏱️','Vítima do cronômetro','Encare o atendente da meta de tempo'],
+ ['turista','🧳','Turista do atendimento','Jogue nos 4 cenários'],
+ ['atendente','🎧','Atendente que resolve','Faça 800 pontos no desafio'],
+ ['referencia','🌟','Referência em Qualidade','Faça 1.100 pontos no desafio'],
+ ['calibrado','🎯','Calibrado','Acerte as 9 melhores respostas']
+];
+function getM(k){try{return JSON.parse(localStorage.getItem('qcx_jogo_'+k));}catch(_){return null;}}
+function setM(k,v){try{localStorage.setItem('qcx_jogo_'+k,JSON.stringify(v));}catch(_){}}
+function award(id){const got=getM('medals')||[]; if(got.includes(id)) return; got.push(id); setM('medals',got); const m=MEDALS.find(x=>x[0]===id); if(m) toast(m[1]+' Medalha nova: '+m[2]+'!'); renderMedals();}
+function renderMedals(){const got=getM('medals')||[]; $('medals').innerHTML=MEDALS.map(m=>'<div class="md'+(got.includes(m[0])?' on':'')+'" title="'+m[3]+'"><span class="i">'+m[1]+'</span><b>'+m[2]+'</b><br>'+m[3]+'</div>').join(''); $('mcount').textContent='('+got.filter(g=>MEDALS.some(m=>m[0]===g)).length+' de '+MEDALS.length+')';}
+let toastT=null; function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');beep(880,.15);clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),3200);}
+
+/* ---------- confete ---------- */
+function confetti(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv=$('confetti'),cx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#3b82f6','#22d3ee','#34d399','#fbbf24','#f87171','#a78bfa'];
+  const P=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:Math.random()*6.28,s:5+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0;(function draw(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore();});if(++f<200)requestAnimationFrame(draw);else cx.clearRect(0,0,cv.width,cv.height);})();
+  [523,659,784].forEach((n,i)=>setTimeout(()=>beep(n,.15),i*120));
+}
+
+/* ---------- desafio: seja o atendente ---------- */
+const QZ=[
+ {ctx:'💬 Chat',cli:'“Já expliquei tudo para o robô e agora vou ter que repetir?!”',o:[
+  ['Não precisa: já li sua conversa com o assistente. Você quer o reembolso do pedido atrasado, certo? Resolvo agora.',2],
+  ['Peço desculpas pelo transtorno. Pode me contar de novo, por gentileza?',1],
+  ['Infelizmente não tenho acesso ao que o robô conversou. Repita desde o início, por favor.',0]],
+  fb:'Usar o histórico do robô evita a repetição, uma das coisas que mais aumentam o esforço do cliente.'},
+ {ctx:'📞 Telefone',cli:'“Quero cancelar. Agora.”',o:[
+  ['Faço agora mesmo e te mando a confirmação por escrito. Se quiser, te digo antes se há algo que resolva o motivo, mas a decisão é sua.',2],
+  ['Posso saber o motivo do cancelamento?',1],
+  ['Vou te transferir para o setor de retenção, só um momento.',0]],
+  fb:'Cancelar deve ser simples e imediato. Perguntar o motivo ajuda; condicionar ou transferir vira reclamação.'},
+ {ctx:'🏬 Balcão',cli:'“Isso é um absurdo! É a terceira vez que eu venho aqui!”',o:[
+  ['O senhor tem toda razão: três vezes é inaceitável. Vou resolver agora e o senhor não vai precisar voltar.',2],
+  ['Compreendo sua frustração. Vamos ver o que aconteceu.',1],
+  ['Senhor, se continuar alterado, vou ter que chamar a segurança.',0]],
+  fb:'Validar a emoção e assumir o problema baixa a tensão. Frase de roteiro sem ação acalma pouco.'},
+ {ctx:'📞 Telefone',cli:'“Em quanto tempo isso fica pronto?” (e você não sabe o prazo exato)',o:[
+  ['Não quero te passar um prazo errado. Confirmo com a área responsável e te retorno hoje, até as 18h.',2],
+  ['Normalmente leva uns 5 dias úteis.',1],
+  ['Isso não é comigo, é com outro setor.',0]],
+  fb:'Prazo chutado é promessa quebrada. Prazo de retorno com dono e horário gera confiança.'},
+ {ctx:'💬 Chat',cli:'“Tá, resolveu. Era só isso.”',o:[
+  ['Ótimo! Aqui está o protocolo com o resumo do que fizemos. Vai chegar uma pesquisa curta; sua opinião sincera nos ajuda a melhorar.',2],
+  ['Obrigado pelo contato, tenha um bom dia.',1],
+  ['Vai chegar uma pesquisa: dá nota 10, senão eu perco minha meta, tá?',0]],
+  fb:'Pedir nota alta contamina a pesquisa: o CSAT deixa de medir a experiência real.'},
+ {ctx:'🖥️ Sistema fora do ar',cli:'“Alô? Você ainda está aí?” (seu sistema travou no meio do atendimento)',o:[
+  ['Estou sim. Meu sistema travou, mas já anotei seus dados e o problema. Posso te ligar de volta em 15 minutos com isso resolvido?',2],
+  ['Um momento, o sistema está lento… (silêncio)',1],
+  ['O sistema caiu. Liga mais tarde, por favor.',0]],
+  fb:'Quando o sistema falha, quem atende precisa de um plano B. Silêncio e “liga depois” viram recontato.'},
+ {ctx:'📞 Telefone',cli:'“Quero falar com o seu supervisor!”',o:[
+  ['Chamo, sim. E, se você permitir, eu já consigo resolver isso agora; se não ficar bom, ele entra na hora.',2],
+  ['Vou verificar se ele está disponível. Aguarde na linha.',1],
+  ['Ele está em reunião. Desde 2021.',0]],
+  fb:'Autonomia na linha de frente reduz escalonamentos e tempo de resolução.'},
+ {ctx:'📊 Você agora é da Qualidade',cli:'A satisfação da equipe caiu de 4,2 para 3,8 neste mês. O que você faz primeiro?',o:[
+  ['Vejo se o mix mudou: os motivos de contato e os canais deste mês são os mesmos do mês passado?',2],
+  ['Ouço mais monitorias da equipe para achar o erro.',1],
+  ['Dou advertência para quem teve a nota mais baixa.',0]],
+  fb:'Antes de culpar pessoas, separe o efeito do mix do efeito de desempenho. Às vezes a equipe melhorou e a nota caiu.'},
+ {ctx:'📊 Você agora é da Qualidade',cli:'O cliente ligou de novo em 24 horas com o mesmo problema. Onde você olha?',o:[
+  ['Classifico a causa: atendente, sistema, processo ou conhecimento, e levo a quem pode corrigir.',2],
+  ['Dou feedback para o atendente do primeiro contato.',1],
+  ['Em lugar nenhum: recontato é normal, cliente liga mesmo.',0]],
+  fb:'Recontato é sintoma. A Qualidade existe para achar a causa e entregá-la a quem pode corrigi-la.'}
+];
+const QT=20; let Q=null, qTimer=null;
+function stopTimer(){ if(qTimer){clearInterval(qTimer);qTimer=null;} }
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function qStart(){Q={i:0,pts:0,streak:0,best:0,okc:0,bad:0,order:shuffle(QZ.slice(0,7)).concat(QZ.slice(7))}; show('quiz'); top0(); qRound();}
+function qRound(){
+  const r=Q.order[Q.i]; $('qnum').textContent='Cliente '+(Q.i+1)+' de '+Q.order.length; $('qpts').textContent=Q.pts;
+  $('qstreak').textContent=Q.streak>=2?'🔥 '+Q.streak+' seguidas':'';
+  $('qctx').textContent=r.ctx; $('qcli').textContent=r.cli; $('qfb').style.display='none'; $('qnext').style.display='none';
+  $('qcard').classList.remove('pop','shake'); void $('qcard').offsetWidth; $('qcard').classList.add('pop');
+  const box=$('qopts'); box.innerHTML='';
+  shuffle(r.o).forEach(o=>{const b=document.createElement('button');b.className='qo';b.type='button';b.textContent=o[0];b.onclick=()=>qAnswer(o,b);b._q=o;box.appendChild(b);});
+  Q.t0=Date.now(); stopTimer(); const bar=$('qtime'); bar.style.width='100%';
+  qTimer=setInterval(()=>{const left=QT-(Date.now()-Q.t0)/1000; bar.style.width=Math.max(0,left/QT*100)+'%'; bar.style.background=left<6?'var(--bad)':''; if(left<=0) qAnswer(null,null);},100);
+}
+function qAnswer(o,btn){
+  stopTimer(); const r=Q.order[Q.i]; const left=Math.max(0,QT-(Date.now()-Q.t0)/1000);
+  [...$('qopts').children].forEach(b=>{b.disabled=true; const v=b._q[1]; if(v===2) b.classList.add('best'); else if(b===btn) b.classList.add(v===1?'ok':'badc');});
+  let gain=0, head;
+  if(!o){Q.streak=0;Q.bad++;head='⏰ O tempo acabou! O cliente ficou esperando.';beep(200,.3);$('qcard').classList.add('shake');}
+  else if(o[1]===2){Q.streak++;Q.best++;gain=100+Math.round(left/QT*50);if(Q.streak>=3) gain+=25;head='✅ Melhor resposta! +'+gain+(Q.streak>=3?' (inclui bônus de sequência 🔥)':'');beep(784,.12);}
+  else if(o[1]===1){Q.streak=0;Q.okc++;gain=40;head='🟡 Ajuda, mas dá para fazer melhor. +40';beep(440,.12);}
+  else {Q.streak=0;Q.bad++;head='❌ Essa vira reclamação. +0';beep(196,.25);$('qcard').classList.add('shake');}
+  Q.pts+=gain; $('qpts').textContent=Q.pts; $('qstreak').textContent=Q.streak>=2?'🔥 '+Q.streak+' seguidas':'';
+  const fb=$('qfb'); fb.innerHTML=''; const h=document.createElement('b'); h.textContent=head; fb.appendChild(h); fb.appendChild(document.createTextNode(r.fb)); fb.style.display='block';
+  const nx=$('qnext'); nx.textContent=Q.i+1<Q.order.length?'Próximo cliente →':'Ver meu resultado 🏁'; nx.style.display='inline-block'; nx.focus({preventScroll:true});
+}
+function qNext(){ Q.i++; if(Q.i<Q.order.length) qRound(); else qEnd(); }
+function qEnd(){
+  show('qend'); top0(); const p=Q.pts, n=Q.order.length;
+  let v,sub;
+  if(p>=1100){v='🌟 Referência em Qualidade';sub='Você resolve, explica e ainda acha a causa. Esse atendimento vira exemplo de calibração.';}
+  else if(p>=800){v='🎧 Atendente que resolve';sub='Você resolve a maioria dos casos. Falta pouco para virar referência.';}
+  else if(p>=400){v='📈 Atendente em evolução';sub='Boas intenções, mas várias respostas ainda geram recontato. Jogue de novo e mire nas melhores.';}
+  else {v='📜 Estagiário do roteiro';sub='O roteiro venceu desta vez. Mas cada erro aqui é uma lição que o cliente não precisou pagar.';}
+  $('qverdict').textContent=v; $('qfinal').textContent='⭐ '+p+' pontos'; $('qsub').textContent=sub;
+  $('qscore').innerHTML=[['Melhores respostas',Q.best+' de '+n],['Respostas medianas',Q.okc],['Viraram reclamação',Q.bad]].map(x=>'<div class="s"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('');
+  const rec=getM('quizbest')||0; if(p>rec) setM('quizbest',p);
+  if(p>=800) award('atendente'); if(p>=1100) award('referencia'); if(Q.best===n) award('calibrado');
+  if(p>=800) confetti();
+  LAST={tipo:'quiz',titulo:v,pts:p,linha:Q.best+' de '+n+' melhores respostas · recorde: '+Math.max(p,rec)+' pts'};
+  const txt=encodeURIComponent('Fiz '+p+' pontos no Desafio da Qualidade do QualiCX Brasil e virei “'+v.replace(/^\S+\s/,'')+'”. Você atende melhor do que eu? Duvido!');
+  $('qshare').href='https://www.linkedin.com/feed/?shareActive=true&text='+txt+'%20https%3A%2F%2Fqualicx.com.br%2Fjogo.html';
+}
+
+/* ---------- imagem do placar ---------- */
+let LAST=null;
+function wrapText(cx,t,x,y,w,lh){const ws=t.split(' ');let l='';for(const word of ws){const tt=l?l+' '+word:word;if(cx.measureText(tt).width>w&&l){cx.fillText(l,x,y);l=word;y+=lh;}else l=tt;}cx.fillText(l,x,y);return y;}
+async function cardImage(){
+  if(!LAST) return;
+  const W=1080,cv=document.createElement('canvas');cv.width=W;cv.height=W;const cx=cv.getContext('2d');
+  const g=cx.createLinearGradient(0,0,W,W);g.addColorStop(0,'#0b1220');g.addColorStop(1,LAST.tipo==='quiz'?'#24143a':'#102a4c');cx.fillStyle=g;cx.fillRect(0,0,W,W);
+  cx.fillStyle='#22d3ee';cx.font='700 34px Inter,system-ui,sans-serif';cx.fillText('ALÔ, ATENDIMENTO! · QUALICX BRASIL',80,130);
+  cx.fillStyle='#e1e7ef';cx.font='800 70px Inter,system-ui,sans-serif';let y=wrapText(cx,LAST.titulo,80,270,920,84);
+  cx.fillStyle='#fbbf24';cx.font='900 150px Inter,system-ui,sans-serif';cx.fillText(LAST.pts+' pts',80,y+200);
+  cx.fillStyle='#94a3b8';cx.font='500 38px Inter,system-ui,sans-serif';wrapText(cx,LAST.linha,80,y+290,920,50);
+  cx.fillStyle='#e1e7ef';cx.font='700 46px Inter,system-ui,sans-serif';cx.fillText(LAST.tipo==='quiz'?'Você atende melhor? Duvido!':'Você aguentaria esse atendente?',80,900);
+  cx.fillStyle='#22d3ee';cx.font='700 40px Inter,system-ui,sans-serif';cx.fillText('qualicx.com.br/jogo.html',80,970);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  const file=new File([blob],'placar-alo-atendimento.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Alô, Atendimento!',text:'Meu placar no Alô, Atendimento! qualicx.com.br/jogo.html'});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+  toast('🖼️ Imagem do placar baixada. Poste nos stories!');
+}
+
 /* ---------- eventos ---------- */
 $('start').onclick=start;
 $('form').onsubmit=e=>{e.preventDefault();send($('txt').value);};
 $('quit').onclick=finish;
-$('restart').onclick=()=>{S=null;$('game').style.display='none';$('setup').style.display='block';};
-$('again').onclick=()=>{S=null;$('end').style.display='none';$('setup').style.display='block';window.scrollTo({top:0,behavior:'smooth'});};
+$('restart').onclick=()=>{S=null;show('setup');};
+$('again').onclick=()=>{S=null;show('setup');top0();};
 $('other').onclick=()=>{selMode=S.mode==='good'?'bad':'good';[...$('modes').children].forEach((c,i)=>c.setAttribute('aria-pressed',Object.keys(MODES)[i]===selMode?'true':'false'));start();};
-buildChoices(); setupMic();
+$('goCli').onclick=()=>{show('setup');top0();};
+$('goQuiz').onclick=qStart;
+$('qnext').onclick=qNext;
+$('qagain').onclick=qStart;
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{S=null;show('home');renderMedals();top0();});
+document.querySelectorAll('[data-card]').forEach(b=>b.onclick=cardImage);
+buildChoices(); setupMic(); renderMedals(); show('home');
+if(/[?&]modo=desafio/.test(location.search)) qStart();
 })();
 </script>
 </body>
