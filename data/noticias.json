@@ -1,26 +1,82 @@
 {
- "atualizado": "2026-12-06",
+ "atualizado": "2026-12-08",
  "itens": [
   {
-   "titulo": "Cliente tenta cancelar a TV por assinatura pelo telefone e descobre que o pedido tem efeito imediato pela regra do SAC",
-   "fonte": "O Antagonista",
+   "titulo": "Atendimento por telefone: 70% veem dificuldade proposital",
+   "fonte": "Consumidor Moderno",
+   "data": "2026-12-07",
+   "link": "https://consumidormoderno.com.br/atendimento-por-voz-ia-pesquisa-elevenlabs/",
+   "dominio": "consumidormoderno.com.br"
+  },
+  {
+   "titulo": "PCP saúda adesão de cerca de 90% à greve no call center da MEO no Funchal",
+   "fonte": "dnoticias.pt",
+   "data": "2026-12-07",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbkVHYWs0bzVkSzVDa0xseHc2U0RwNVZTZjMwSkZPTGxwbVhzUlZsVmY5N3pyem1jLU0tdmlxUzJ4R1kySFVJUmVRemxqbVNDNDdnVEJfSWRObjYwUFNKM1FkNFdfU3NYTm9RNk1CV3VGaEdGa3RCX0dURy1qeEVIWGNzalRET0cwUTlVX25uOElwaWJhUmN1MG51eXJ6UmtFbnRyTENUd0E4cnJjQ0Q2U184ZmJHQQ?oc=5",
+   "dominio": "dnoticias.pt"
+  },
+  {
+   "titulo": "PCP saúda adesão à greve de trabalhadores da INTELCIA, call center da Meo",
+   "fonte": "Funchal Notícias",
+   "data": "2026-12-07",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTTRZOTByeWFTUHA3YTBjYkQ5TXpQYU1FTE95X2ZkMUQzRzhHUUxDT3pLcHpQNVgzX1VNR0VwNnpCRFVJYmdENUtXZ0FMeFZKc0J3SUdOMkN5T0sxcDkwbEw0MVEwNS1FQl9wRVBzV09NNlp0bG9hczh1emV2YkRJdjlGS3lVM01XcmZLWE5VbjJZR3MtY2pIQ3FobG0xd0NsaTVETHc5NUlyc2lXWm9Pd1BR?oc=5",
+   "dominio": "funchalnoticias.net"
+  },
+  {
+   "titulo": "Excelência em consultoria de experiência do cliente",
+   "fonte": "kpmg.com",
+   "data": "2026-12-07",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSi1YaWhNR2FWVzU4VHh4dGpfdk85SlI0Y1VFbmpxeGNuNl9JNGJOVTJMbndiR0phWjBTZ1hyaE5mbFIxNnhKcVNUV0k3ODRPWC1FWTEwaVZmOXlYOVlHenE0dVJ1ekliaUd6LVQtZi10S1BKVDd1WEZnYUlGY2hjWEZ0emlMWWg1U2ZFbWltSXU?oc=5",
+   "dominio": "kpmg.com"
+  },
+  {
+   "titulo": "Volvo Caminhões nomeia Fabiano Todeschini como head de Desenvolvimento de Rede e Experiência do Cliente",
+   "fonte": "Tecnologística",
+   "data": "2026-12-07",
+   "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxONnpxVXVVbHpoVXpfb2RZbGNYbGV2eTVaTm5EbFgyM0RadVpyYmZQMnNQWW13REh0alowWjZuTWt6Y3VuQ0dXbWZRU0lXOTk4a0xybnhnVzFPOG5jWGFWS21qbEFQYW1EM2wzVWlwbXNfekJkbFlSaXJkUHlaN0tIVzBKMEx2d2FidXBFZnJOeUduMENma0w0LUF5SE1pTUtDVHRUajlmN0l2NUZjUlR0TmNoM0Y0YUFQYWhyUE93czFNR2R1NmdhZzZ2dTM4c2V4TGNyUHhxdWFvQkg0enFwaE9YRFdLU0ZUT2Z6bDNROEF0N0xQMW5oSjMtUQ?oc=5",
+   "dominio": "tecnologistica.com.br"
+  },
+  {
+   "titulo": "Agentes de IA já influenciam decisões de compra de 73% dos consumidores brasileiros",
+   "fonte": "TI INSIDE Online",
+   "data": "2026-12-07",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWXdaaWxhdnVBdjRSODRkcUdTQjRTZ0FReExzZFM0M0Y4VVlPLW5DQXEwSnZXSGxDVHdzNW1uVUsxdzlwTHozbzdwNG1QZDh2ejh2UUpwVHRlMG54LVcwZVZEZmtOM1FUb0FjOFRhaEVyVXZzN29qT2lNU19BdWt1S21rTHk2REZ2akI5d2RXRzUydmltS1lCSzdQUW5VbzBDTGZ5clFCcHgyQ2kyNEwtR0RmRDc3WXo5b3c?oc=5",
+   "dominio": "tiinside.com.br"
+  },
+  {
+   "titulo": "Juma Amazon Lodge promove experiência na Amazônia",
+   "fonte": "Revista Hotéis",
+   "data": "2026-12-07",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUzZZc3c4bEI1V0JiQkNkSFpvckNxWlhzbGhHRlRBNzZhaVlvcVhScXBVS3dZeDFJWE9mUXd1WUVWamZzM3VjSFMtWk5DSG5zU3ZVem5xaTVEUTFERl9hMUw1SFRWRHZ4bjdiVGtfSGZnREpNQW1YSnh5UU1uUWpOMFlHeVgtQQ?oc=5",
+   "dominio": "revistahoteis.com.br"
+  },
+  {
+   "titulo": "Em pré-venda, livro de Bruno UAU mostra por que cuidar do time é o que faz o cliente voltar",
+   "fonte": "Sopa Cultural",
+   "data": "2026-12-07",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaFhIck5ZSzhpMWlCT1hpdVZNTUtycjFWLW5GTDR1RXRqTlkyUElxTzB3TE42eHAyNGhyQmxBZU1IRk9rd0xoOG9LTElwOTBVR2Job2J2bEYtTERsMkhjUzBSVm9lcGwwMVdSRWctZm9hcnhEMzhlNV84NFRFeW1vTmNzVjFXY3kyT0NDa0Q1cGMxbXdiVlJVa01oZnZIOWZwYmhobUMxVTJvVUdJN3hiNHota0M2Rlk?oc=5",
+   "dominio": "sopacultural.com"
+  },
+  {
+   "titulo": "Regionalização do crédito: por que entender a economia local faz diferença na experiência do cliente?",
+   "fonte": "Portal Remador",
+   "data": "2026-12-07",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNU1VQTnpQbGRCNS1ybkRzeWhJTVNQUUdJOGF4TVM5VjdabndsZDI5RDlEeThHSHhjWVYzZThzSDVBVUt3Q3Nodk9IR0tFRndMWkNGMnMxM2VGbGZmLTJQSGhHeFZlbl9CRENSa0c1ZHdLZU00b1JuSTM2OWl4ajJtcV9OMURwWG9lNXhPd1k5cy1fWWtoYVZYVGNPM0xTQldINWNVZkl5SnlHMkRFYXlNOW42NWR4c195S3BBWHFsM2E?oc=5",
+   "dominio": "remador.com.br"
+  },
+  {
+   "titulo": "De sede do Legislativo a central de atendimento: antiga Câmara de Juara poderá abrigar Ganha Tempo e Procon",
+   "fonte": "Rádio Tucunaré",
+   "data": "2026-12-07",
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNUUJOOXBZNGpwRW5CNHFlME43TDNXNnU1ay1VMENRSHNOOW4teXBoZjIyWmoxeUNpR1BRcmdGNGJRbnI1Q2xSU29OOWVmT0tEQWlBdjZlc3hmYUhueEliVC1EUnpXVUJJYktyZzlPQ3h0RU9BTkVXdTYtRXM1NTZqZElaRTFZWDkwZE9hbmpoek1NUzhNaTR4VDY3WGh0MUlxeXFNakhtWU84cDhNdkUteER4WDBKYmtTWDgzT1A5SkNSMjRlZjVFakFndFIxdS0xb3c?oc=5",
+   "dominio": "radiotucunare.com.br"
+  },
+  {
+   "titulo": "Roubam o telemóvel a uma cliente da Flexa Networks e a companhia demora horas a bloquear o SIM",
+   "fonte": "Consumidor Global",
    "data": "2026-12-06",
-   "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQZTl0RGdSZlF4N3BydF9ZSm55ZmZBdzZMcGU4S3ZUb08tM0hXVW1hd0tWSmtWOWdxTGpZS3lsc1FoRnJVN1lEZjNvbUJ4eXNnSDVpVnotcGZDY19WLXlOdkRmWmQyMGV1TDdOaHpJbEdUN3gxNjZ5WVVSSEg2Qm5fZERFT1JWU2VHLWcyalVSenAtSVNIOGE2dnE1V2V1X3p6TmhyZVRpTUJnd0RRY1ZOclBkMW9leUdZa18zRzlFTEtoRXJQVE92eGQ5NTNHRHdhSGxfQm83bmpoWi1CbVhRSG1DOW1sejBYMHF3VUlmOF9yX0RkNnVuT2EwYjdzQQ?oc=5",
-   "dominio": "oantagonista.com.br"
-  },
-  {
-   "titulo": "Operadora de telemarketing grávida era obrigada a vomitar em uma lata de lixo para não interromper os atendimentos e o TST eleva a indenização para R$ 30 mil",
-   "fonte": "Super Rádio Tupi",
-   "data": "2026-12-05",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNUDJIOS1GOFJFQkMxSEFQRk00bzg3clprVDRDdmFoMF95c3RibFJ3WXFVNm9fVEtsS2JxdmZ2bE1KRndLQUFvZUkwVjB4Qlk0Q3hBMDFjdmQyaktHWmtESk5NMU5RcW9DX2xOT0hseENlVDl5NXJDbDhiLW43WE9peUFIend2cGpvZ0dSV0FlMGZFdXEzREow?oc=5",
-   "dominio": "tupi.fm"
-  },
-  {
-   "titulo": "Growth fatura R$ 2 bi sem metas e com sócios no SAC",
-   "fonte": "SpaceMoney",
-   "data": "2026-12-05",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOX2V1d3JfSkp1Q2FndkZ4YmZSSmJ6OXdqOUJ1T0hoRjF4X2kxd0VMYmJEZl9fRG5Gbm9KY21KTC11WlZreG1aZmI3MU4wdTNkVDBDSllYUUJCU3JkVzNxSEdZZktMbWhGTTFLRUJJVnhkeC1fMDJhYVFYODJyVWZ6LU9HblBWZ2lIc1AtcTlDUUVaOWh4Y1V6MzFwM1k?oc=5",
-   "dominio": "spacemoney.com.br"
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQanlrVDAwRFlfbm9oaTI4bENocDc4S0pPSmJScy1kNjNNYnJZTFN4eWRyclZrdkNIeXVoWDN2NnVQa25DWEpnd21LdVBHQnhrMEVJMnc5NXEybTAwb004WGFYMmotWWtQNElSVkozOGgxQ3oxaUdQZUNVN3ZTWjFsT29sYjNfYmhmZmxfZTBpWS1CSnNmT09pcUVYa1ZpdUlJZE1WajZ1dEVyRlROYUlkazZpM0NNVURVUS1yMjc3Nl9CV1hadVI00gHHAUFVX3lxTFBqeWtUMDBEWV9ub2hpMjhsQ2hwNzhLSk9KYlJzLWQ2M01icllMU3h5ZHJyVmt2Q0h5dWhYM3Y2dVBrbkNYSmd3bUt1UEdCeGswRUkydzk1cTJtMDBvTThYYVgyai1Za1A0SVJWSjM4aDFDejFpR1BlQ1U3dlNaMWxPb2xiM19iaGZmbF9lMGlZLUJKc2ZPT2lxRVhrVml1SUlkTVZqNnV0RXJGVE5hSWRrNmkzQ01VRFVRLXIyNzc2X0JXWFp1UjQ?oc=5",
+   "dominio": "consumidorglobal.com"
   },
   {
    "titulo": "Experiência do cliente para o setor de seguros",
@@ -35,13 +91,6 @@
    "data": "2026-12-05",
    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWnprNUs2UXc5OEVwajh6R3JTZ3lJMW96NmNXdzBQdmZZWDFiaV8yclA0eG1LM2hZc1lfbkZKQkJlelI3WWY4ZktFc3BneWJVV2x3ZGFfdHBQQ0d4YVRwdVpWMFYwNm9mSUVVV0RqWmEzeGJnbGNQYklORXhoNnFqV3UxQQ?oc=5",
    "dominio": "ibm.com"
-  },
-  {
-   "titulo": "Zenvia impulsiona conversão de leads e retenção de clientes com ecossistema de Inteligência Artificial no…",
-   "fonte": "Gazeta da Semana",
-   "data": "2026-12-05",
-   "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOQ2RtaVpvZk5yTUFCRGVNYUZyM1EzVGg1RVZiSWpNTmdETmFwSFpGNHhiT1VnTE5XWDFhbEpCcW56aExwTFk2Yzg5Tlh3ZkRYTXJuQUwtcFJkNFNLQWVkLWkxODdYWlBqZzQ4eThLa3pIZnpyeERQWHpucC1FMmM5eElDMVFsd1JJT2xjUmRmZ2tSY1pnQVdFQndHVlQtSk9VRHkzcGhjWXhCaE5CS1BTZ1N0eDdrLTFvNklYZElaYVV4QlBrWWtYTDdlRmN5N2RFanNySGtEc2t4cE5wc2wxZ05mZGJhbmIya3BvdjRLMEMteUVqYWc?oc=5",
-   "dominio": "gazetadasemana.com.br"
   },
   {
    "titulo": "A IVB inova em tecnologia, aprimorando a experiência do cliente.",
@@ -72,18 +121,18 @@
    "dominio": "consumidormoderno.com.br"
   },
   {
+   "titulo": "DoorDash Hit by AI-Enabled Cyberattack as Hackers Access Customer Data; Company Says It 'Shut Down' Unauthorized Access",
+   "fonte": "TradingView",
+   "data": "2026-12-04",
+   "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNM1k2bHUybzdnREFwa1hxc0hGejVFNTJUNzZnUlFENDJKWWIxOThlQ1Y0am5qRGdxNlBFbjBCRDVRajIxZm1JTWRtMFZIdE9kN1UxUkdZSzM4b2ZCSDRKM2YtVFFpYklqUkRBTWxnYk5TR0ZwODlPOXVMdFhtcWhVWVlfM1dscmFja2RYMFFKUjJobDJsV1FLNmx2VTdPa1RETHFaYXpJTFE5OUlZSUNPbS1jY0VlUEVpNWlhYXZKM0VGOHd1dnNBR2JOTkh4a1NJWWFKYnlROXQ5N1hYUklERk1ua0dZaVBJOGNOZTV0cXFyWkVOdHY5U0dpYkk3U0JUdkRYSg?oc=5",
+   "dominio": "br.tradingview.com"
+  },
+  {
    "titulo": "Equatorial Piauí abre seleção para atendente de call center em Teresina",
    "fonte": "180graus",
    "data": "2026-12-04",
    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNR1RBb1BoUVlJVkoyYjg0ZWZPTXdQYzhwb0p2RFJVQ0hORmRvY2czUDVhbE5zYUp3S3FxU201SmxHTXRTUEZkN3BtY3djeVlPclZJN2V1c1FRZXZRRDJqaUhXTkZyRVZGbnp5SmNma1l2Z1YyU2lWNmRhaHVNWTRiREV3QnRoSkxHaDNURDlDZ0JlakVzMVJVM0xOYV9vbWRVSk1CVA?oc=5",
    "dominio": "180graus.com"
-  },
-  {
-   "titulo": "História do cliente: SharkNinja conquista a confiança dos consumidores com o Zoom Contact Center",
-   "fonte": "Zoom",
-   "data": "2026-12-04",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5xZldmME13UHh2QmFwVHNRV0R2VVRrSENLYTNTX1kzZVhGMHZTaEdNOER6U2JnVjlZem5Damh1OFNsdVZaYzc3am9UZEFOekNkc2JiMzc0VWJ6aGs0V0NzVVBB?oc=5",
-   "dominio": "zoom.com"
   },
   {
    "titulo": "Experiência do cliente e tendências para 2027 pautam encontro em Curitiba",
@@ -100,20 +149,6 @@
    "dominio": "frotacia.com.br"
   },
   {
-   "titulo": "Arlequim reforça foco em CX com integração de canais",
-   "fonte": "ClienteSA",
-   "data": "2026-12-04",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOci00TWl6cnhyWHljM2NxM3NTd2J3WDJnQTBPNkRmQVdWRjZyLVJ5NXQ0MjNKRUdlNGd3N2VMMlVHeWVXbkZRb01ydG5pV29Yd1ZIZTR3bVhOR0o2TEowaWdfSUtuSWtqVlFHdW9tNS0xN3R0akJhbWhsYTA3cEVQcDBybENVZ1RlSUh5NXh3?oc=5",
-   "dominio": "portal.clientesa.com.br"
-  },
-  {
-   "titulo": "Supermarket anuncia inauguração de loja no Engenho Novo com 6.700 m² e foco em experiência do cliente",
-   "fonte": "ASSERJ",
-   "data": "2026-12-04",
-   "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOM1VKbzZPamZsdTlULXM3Y0VoNnJGbVFacFExdEozeWxLMGtWTDEyRlFOVjY5aWhuZ0NoUUdZRWNOa3h6R0tYbm1vMTVydFR2Zm9HelZwaVdEcmJRRjRzYTA0eTVWWjJZc1Jwa3g3aVNhdFdCanJDMXk1TUk3TGtKeTBGQ2lBd0I4aklKa2U0U1BUSDNNUEhEeUF2eWF6bjZYOVNvT0xSWG5ndV9PTDZkSThwdGZOZ183MXQySlBpSWZHbmxTb3ZKeFM2NUl3Q29tOVVFcjFyOUtrbVZTeE5abEhjbmRnbmJhdy1KZFVIY044QQ?oc=5",
-   "dominio": "asserj.com.br"
-  },
-  {
    "titulo": "Vender é só o começo: Como a experiência do cliente garante retenção, recompra e recomendação",
    "fonte": "Oeste Mais",
    "data": "2026-12-04",
@@ -121,10 +156,24 @@
    "dominio": "oestemais.com"
   },
   {
+   "titulo": "Supermarket anuncia inauguração de loja no Engenho Novo com 6.700 m² e foco em experiência do cliente",
+   "fonte": "ASSERJ",
+   "data": "2026-12-04",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQY0hvY1R4LXNOdVRxc1Z0Wnh5cU9qdXFZYW5oalJKNDYtTHlXX2ViUG1xNEFiTzJCTGVDZmVFN3VuWUZZMzdPbmdxZnlWSTFfOG5QUm5PWnQ4WFVyeHBacVM3c283LVpaTVFadGpod1d3aXh1YUpqQ0c3aHJGbXdreTFMbzFOTjRYV3R4UENDWTlrVFhlbkxCSHZyODB1TGU2VUgtbkdSeXVJWTYzNHRDZ1Q4YWtsRFZjbFY4Tm9yUjdCNmJVUGpOSQ?oc=5",
+   "dominio": "asserj.com.br"
+  },
+  {
+   "titulo": "Zenvia impulsiona conversão de leads e retenção de clientes com ecossistema de Inteligência Artificial no WhatsApp",
+   "fonte": "Gazeta da Semana",
+   "data": "2026-12-04",
+   "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOSnEyYXFkaGd0YXl5NjVBR0dSR3dPWFB1X0NscXRUZ2FOa1dpbVFzZGQ3c05zUDlfaEQzRjV2dnF2d25ld1F4MkNPRC1DZVlTc29DU1ZhV0dGdGdaeTVSYVRjOFJhQ0pSS25Gb0sxeDZ4ZF9WSFA3UXV0d1QxMk9nN3FsM0JRX0FmTVpNM2puY0lqYU9sek9CdDRVM0staGRnUEdJbXUyVXBPUFZCQ0xZWk5yS3lBQk9UbHRTd2I5ejBMWTMzOHhuWGplVldOVUFNMTBjclI5dHRfY2JwY1dUWGtZRDhjV3JGOFFxX3RwdnM?oc=5",
+   "dominio": "gazetadasemana.com.br"
+  },
+  {
    "titulo": "Sebrae certifica 160 Salas do Empreendedor com Selo de Referência em Atendimento",
    "fonte": "O POVO",
    "data": "2026-12-04",
-   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOY0x4bjdRelA3OTVuNGVJZkVwcFg0a1I4S0htcTh1cjFZX1FBQnREbFBhREwyYUZXMXVYYkNnNVppazVpNExmVFBCYUtpaTIxTDE4d05vZzZhbW82OHBvZUM1TjJYdVgtZTVhWVhfR216ejFrVEdoZHJVWmh6WEt5Z1NqLTlia3Jsb3A0alhEdjJJRGtTMVhvQzFCRDFJNVZrZUZHNWFzbkZEYUU1eE84VmY2OW96SEdzemRlWUdwTjh3T0p5SEY4Q2dIOFd6QmpjSTluaGlxb9IB1wFBVV95cUxOY0x4bjdRelA3OTVuNGVJZkVwcFg0a1I4S0htcTh1cjFZX1FBQnREbFBhREwyYUZXMXVYYkNnNVppazVpNExmVFBCYUtpaTIxTDE4d05vZzZhbW82OHBvZUM1TjJYdVgtZTVhWVhfR216ejFrVEdoZHJVWmh6WEt5Z1NqLTlia3Jsb3A0alhEdjJJRGtTMVhvQzFCRDFJNVZrZUZHNWFzbkZEYUU1eE84VmY2OW96SEdzemRlWUdwTjh3T0p5SEY4Q2dIOFd6QmpjSTluaGlxbw?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNWktfRlVwVDNyUHgwWWN5WXVZRkQ5WWlTQjd5R0RlSV9sNFdwdUVXaEcxcnRnak1yaDhoWHdxbWMwdUVxYVJ3aW1IMkk3eXpSaXUxeXNtQTF3MTRLRU9hN19HcVBFajlCSE9KeDByZEptUmxIUFFqZUxiTl90ZGVPOUp3R0xfNWFFdDI1VVJhNDhTZndEU0VhbDItVFdNTzZWNzl1cFB2cFppb1JuRGo1YlJ3N3NBT1drNHpDT1RoS0huajJkTUF2aXdUVkp5ZjTSAdcBQVVfeXFMTmNMeG43UXpQNzk1bjRlSWZFcHBYNGtSOEtIbXE4dXIxWV9RQUJ0RGxQYURMMmFGVzF1WGJDZzVaaWs1aTRMZlRQQmFLaWkyMUwxOHdOb2c2YW1vNjhwb2VDNU4yWHVYLWU1YVlYX0dtenoxa1RHaGRyVVpoelhLeWdTai05YmtybG9wNGpYRHYySURrUzFYb0MxQkQxSTVWa2VGRzVhc25GRGFFNXhPOFZmNjlvekhHc3pkZVlHcE44d09KeUhGOENnSDhXekJqY0k5bmhpcW8?oc=5",
    "dominio": "blogs.opovo.com.br"
   },
   {
@@ -147,13 +196,6 @@
    "data": "2026-12-04",
    "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWk54am1TRWM0VXM0a0M1eTEya2dZcUpMSlJpYjI5X3FYVVkxYXhRUm8zN0c5aExDSnZ3NWNOTmR2ZXdaZ2NfLV9zbDdmX1gxSjBNa1dMcmYtbXpveFRJV2hMLVdKN1dQYmhuWmlTeXp1UzlGczlCS1JVR05KNldZWkJHeFVqdU1lQTZnZXJaUWNaZ3NQS3VNZFdLSkRobEhuaU9CZ2ln?oc=5",
    "dominio": "atlaspublico.com.br"
-  },
-  {
-   "titulo": "Boteco da CM: como Diageo e GPA transformam a experiência de compra de bebidas",
-   "fonte": "Consumidor Moderno",
-   "data": "2026-12-03",
-   "link": "https://consumidormoderno.com.br/boteco-cm-mercado-de-bebidas/",
-   "dominio": "consumidormoderno.com.br"
   },
   {
    "titulo": "Prefeitura de Gravatá encaminha Projeto de Lei que propõe ISSQN de 2% para atrair empresas de call center",
@@ -191,32 +233,11 @@
    "dominio": "distribuicaohoje.com"
   },
   {
-   "titulo": "A EVN e suas unidades afiliadas expressam gratidão e aprimoram a experiência do cliente.",
-   "fonte": "Vietnam.vn",
-   "data": "2026-12-03",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQU1FQaldGaUZBRW1IVlFEUzZBMVFoVWJteW0yWi1oeElUMHRDMzFGcEl1TDF3Q3A2aDdrM2Y5WWFKVlRPUC00S3Y2WWhFSGY2aGlIR0RCampVdTkxcktmTFdVUHNxaWo3azRhUlNZMUdYbExoWFFpOEhmNFJXWDNDVHJxUW50cC1GbF9yQkZsVVZjR2poS3lCeQ?oc=5",
-   "dominio": "vietnam.vn"
-  },
-  {
-   "titulo": "Viagens de fim de ano: especialistas orientam consumidores sobre como evitar prejuízos",
-   "fonte": "NOTíCIAS DA HORA",
-   "data": "2026-12-03",
-   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNS2E0WF9zUGlxUENwTGVNN0NSZVFCUUhRb0pSOHd0V2VDX3VCdVJtb2ZERTQ4Z0h5U1BCYTZwOFNEMGpmQWFQRUtWYk9FMHJoQUdyeGszMC1KcGlCMHNqc0h0Z0p1YmlxVnZnYjZvQW1EQ0haN1hTbmF2dE5ua1d5aUF4LUl0X3poRXBiQjNpdXFzMldyeTc2cTZpOUZVYldzNVNfNTh0MkN5aW5kbThxc1ZTblFDa0U4RmlmaDloaEZxbGRtSTE5SnF5elRESFdDYzhrVnBiZw?oc=5",
-   "dominio": "noticiasdahora.com.br"
-  },
-  {
    "titulo": "CaixaBank adiciona interpretação em linguagem gestual ao seu Contact Center",
    "fonte": "Demócrata",
    "data": "2026-12-02",
    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTnBVYXdFYldPWmZhYnZfUjRGb0w2ZXZtSU1rRW1YeTRfa0RuNFAtYW5iUmlaNndVWS1NUU55eXgtMi1fLXRNNVBMbFdkOW9PV0JHWXNaV0hwekZHZzFhV2FlQjhacUxjenBjcG9ieHJyQ1NxTnhvd1FwXzM2WDZoaFA1TVM0Zk9ENWFQTU9sT05XM2tYLXdCd2pnMFVLYkhrS0JnbnNxM2dYbUpVd3hrRFNZONIBuAFBVV95cUxNZG5sb1ZZcDQ5b211SmhGRTU5a0k0MXQ3MEd6dWJaZ29aV19zdUxVc1c4LWJ0aXNRamdLX3FxaXpHOUpqUXhtY29aTU4xSTdaa0JuOGxxRGxYNElyYkoyajJXQk5CaHN0NGxRcG9KakcwQnNJYWxkd1A4RTEtZTV5WTY5aUg0MmVwV0NhUnc5MVVHLVpXMWE1Zzk3UHJmMlJBcFJub3M1SVVPbGMzemRJQnlvOEstcWV2?oc=5",
    "dominio": "democrata.es"
-  },
-  {
-   "titulo": "WhatsApp lidera atendimento da Fazenda de SP em outubro com mais de 47 mil contatos",
-   "fonte": "Votunews",
-   "data": "2026-12-02",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVDU1UGNSU1JSOHU0eUZyMW4xaElYb1BCX0dlRnJveEtwN05uZU5MYTFDcDEwUE1RNllmS19WMTdITWowOHJPaVdmdG1LWjJybjhyaUgtWUtsTVlONGxiR2tlQ0lWSTZRQUx1TXVUd09BbDk3WmJQcC1NblRxcDkzZkRSM29OSnRnYmY2NllnSTVoeTZGbEd0OUFuTWVJeUVTMGNLZmNFWGFYLUdHRzNVbEt3?oc=5",
-   "dominio": "votunews.com.br"
   },
   {
    "titulo": "KPMG é líder em serviços de experiência do cliente",
@@ -240,6 +261,13 @@
    "dominio": "secovi.com.br"
   },
   {
+   "titulo": "Plano&Plano eleva NPS de vistoria de 39 para 91 ao mudar processo de entrega, afirma superintendente da empresa",
+   "fonte": "Secovi-SP",
+   "data": "2026-12-02",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbmtraGt4N2IxU05CRExpanlWbmE2bW0xNjlrRVoyOGxYQWdPc3JqcWhmdFlfbTlUMmNOUU91V2NwMFZ4Uk5VaHA0NHVjWXF5WEV4emN4ZjgycE1MWGx2RkV5dXZjOW5ZUktDaDV2VXhBLWhTUE1KMVNtd3lhRHUtemZobTdfOThjNWY5bDZQdWZNYzNFTGZSc2RvSW9FZGhXWkktY1M0VzBmY0NOb3VpQ3JzVWR2QUZZTmxkNUxGckNXY2NNTFY4dkVzaEs?oc=5",
+   "dominio": "secovi.com.br"
+  },
+  {
    "titulo": "NiCE e Microsoft integram agentes de IA e humanos no atendimento via Teams",
    "fonte": "Inforchannel",
    "data": "2026-12-02",
@@ -247,39 +275,11 @@
    "dominio": "inforchannel.com.br"
   },
   {
-   "titulo": "Procon de Parauapebas amplia fiscalizações e fortalece a defesa do consumidor em 2026",
-   "fonte": "Prefeitura de Parauapebas",
-   "data": "2026-12-02",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTFUyTlhnZU93MEcwT0QzSDdUX0xGRW9HR1FnS2I3SWFiajRTbkF6Vm94WF9CS05rZmVqakwwTlRTWnRNd0NSSGh1bTNrTHBnZ0loakxiTE5oS1ZTWlJBdnd6MUphR0w1Yjg4bEJ1dXRkZGVXZkIwZ2tzdDFhWXBQc0VYbnhqX0Y1VTV3WU5qVkp0SDd2VEdIUEFxYm1wR0lMRnNIVnZsdzZkUVZpZnRRVkVodkp3V3RORy1kV05haE82MVU?oc=5",
-   "dominio": "parauapebas.pa.gov.br"
-  },
-  {
    "titulo": "Novo Decreto do SAC já está valendo e redefine o atendimento",
-   "fonte": "Terra",
+   "fonte": "MT Agora",
    "data": "2026-12-02",
-   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxON0RPWlBDRDZ6eHpEYzBxRVVQdWxNZnZZOTNVcHJhbnVJSm1yeXdKNDlhSHpwZ0ZKMEh6RDcyZTV1YzY2MXIzQlhxMkFfRzE5ZHFPWFRMQktmWU85TTZMM3dDNkJhQ3Y0dzdTLTJXVk9YR1ZCaFRTc3RPTEVYMWFSN0tqOHFSTzRmbWMxbTJqdnpIcTFzbVRHb1hJZlc3eWtHa2ZqdkhmS0dDR0o5cWtOZVlDSTVLUGFMOHR2NVh2VDJ6U3Jaem9wb1pPT1FrY3hXODd1MW9UTQ?oc=5",
-   "dominio": "terra.com.br"
-  },
-  {
-   "titulo": "Entenda como o consumidor avalia marcas indicadas pela IA",
-   "fonte": "Terra",
-   "data": "2026-12-02",
-   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQc3NFRkRTdlZrWFQ3czVINUFLdVVuYm83QTctaXZkZC1TYTNxTGlTNVp4MUpHVGZxVWFpLUxJSzFyeUVnLXVIbXAwRnN6OG5wUTE2MzdmZU9EbXNyeE1GdjV6dkM4d2ZfVWxqdHd2VkM0YVVxYXZlMC1zYXRYa3FDVFdQeVF4eFY1SDhLa1VOOVJvX2hQbWRoYWxKLWstOVNWd3dabUdQZzlFNTltelB3d1RxVVJiSkpMRzdtTFFraGI5NGM5UmlQMDdGMjBySTNOZG5r?oc=5",
-   "dominio": "terra.com.br"
-  },
-  {
-   "titulo": "Com mais de 1 milhão de downloads, MAIS Card deixa consumidores sem cartões, dinheiro e respostas",
-   "fonte": "OREPORTER.COM",
-   "data": "2026-12-02",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNU0RZSDRidS1hbkVpYXQ2R0FtMVBxNm41MXBjOThKUjkxV0Z0dkl5cVoxVzd6VlVwUmtIQTY3R2toRmtjSWctVEh1b0ZRelptcHBfTFluQnZROUhuVzRVZmxrb1RqQVVhbkZlQjlUdVd6eGxiekUtZzRHRWxHN1NsTXptZDNpcUx3eVczNFJPQVd6TTNvREhKbTZsd3h2WHdoVHI4?oc=5",
-   "dominio": "oreporter.com"
-  },
-  {
-   "titulo": "Netomi e OpenAI lançam ADX Studio para experiência do cliente com IA - Notícias e Estatísticas",
-   "fonte": "IndexBox",
-   "data": "2026-12-01",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNVU9MZ3hKeElfSk5MUVVHLVpNbXkxMkVOa0pVX3JMNFV1Q1BtWW9FT2t1bUdzeXlJaFkwa3ZaYkdnRWxRME0tSEc0WU1qT2dfd0tDRDF1VVkzZS1HME9OQlNxME9WRUpmRHlTVlNHVGktdE1UUmktRG5FRHVuZkxFZWpScDBJbk5UcTRoZW1PZFBaUUZfQkRLTHRLSlFqSUswdkdnMmRtVXRzendabjBJWE90QkhkZlpO?oc=5",
-   "dominio": "indexbox.io"
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOclBwZnM2S2x0d05BMUFPWmpiRGp3Y1RxSlljOHptQVc2WFd6T0FuS3hXS1poWW5JekZqa2NMYm9STFVVVm41MHFIOUVGRjFQQTBoamROQldKNFRVbVd6NG5HeEwzSUxjTVVVcUpyT3RpX0pGdHR1WXNEQVZ2R19jVUNYVVo4Tmt3aFA5VnNDSHdFRjlsWDNIMzhSOVo5Y00?oc=5",
+   "dominio": "mtagora.com.br"
   }
  ]
 }
